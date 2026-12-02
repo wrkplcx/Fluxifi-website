@@ -1,12 +1,13 @@
 export const CALENDLY_URL = "https://calendly.com/fluxifi/fluxifi-intro"
+export const AUDIT_CALENDLY_URL = "https://calendly.com/fluxifi/fluxifi-audit-intro"
+export const CONTACT_EMAIL = "hello@fluxifi.co"
+export const LINKEDIN_URL = "https://www.linkedin.com/in/mark-templeton"
 
 export const NAV_ITEMS = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "Glass", href: "/glass" },
-  { label: "Who We Work With", href: "/#who-we-work-with" },
-  { label: "About", href: "/about" },
-  { label: "FAQ", href: "/faq" },
+  { label: "What we do", id: "what-we-do" },
+  { label: "Proof", id: "proof" },
+  { label: "How it works", id: "how-it-works" },
+  { label: "FAQ", id: "faq" },
 ]
 
 export type Service = {

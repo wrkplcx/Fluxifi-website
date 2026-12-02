@@ -13,8 +13,9 @@ const archivo = Archivo({
 })
 
 export const metadata: Metadata = {
-  title: "Fluxifi: AV and IT Design and Project Management",
-  description: "Fluxifi designs and manages the AV, IT and cabling in your buildings. One team, responsible from first drawing to working room.",
+  title: "Fluxifi | Faster AV and IT Project Delivery for Enterprise Teams",
+  description:
+    "Fluxifi embeds with enterprise AV and IT teams to run projects, produce drawings, and build automation on platforms you already own. One flat monthly fee.",
   openGraph: {
     siteName: 'Fluxifi',
     type: 'website',

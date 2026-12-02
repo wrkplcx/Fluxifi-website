@@ -104,6 +104,20 @@ html.lenis body {
   clip-path: inset(-30% -10% -30% -10%);
 }
 
+.motion-ok .fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1s var(--ease-out-slow),
+    transform 1s var(--ease-out-slow);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+.motion-ok .fade-up[data-inview="true"],
+.motion-ok [data-inview="true"] .fade-up {
+  opacity: 1;
+  transform: none;
+}
+
 .motion-ok .draw-x {
   transform: scaleX(0);
   transform-origin: left center;

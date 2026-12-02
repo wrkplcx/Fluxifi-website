@@ -3,6 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { useState, useEffect } from "react"
+import { usePathname } from "next/navigation"
 import { CALENDLY_URL, NAV_ITEMS } from "@/lib/content"
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -10,6 +11,8 @@ const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visi
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const pathname = usePathname()
+  const anchor = (id: string) => (pathname === "/" ? `#${id}` : `/#${id}`)
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40)
@@ -41,8 +44,8 @@ export function Header() {
           <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
             {NAV_ITEMS.map((item) => (
               <Link
-                key={item.href}
-                href={item.href}
+                key={item.id}
+                href={anchor(item.id)}
                 className={`link-draw text-[13px] text-[#8C8C8C] transition-colors duration-300 hover:text-white ${focus}`}
               >
                 {item.label}
@@ -82,8 +85,8 @@ export function Header() {
           <nav aria-label="Mobile" className="flex flex-col">
             {NAV_ITEMS.map((item) => (
               <Link
-                key={item.href}
-                href={item.href}
+                key={item.id}
+                href={anchor(item.id)}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`border-b border-[#1C1C1C] py-4 text-lg text-[#8C8C8C] hover:text-white ${focus}`}
               >
