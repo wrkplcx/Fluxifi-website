@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 import type { CSSProperties, ReactNode } from "react"
 import { InView, CountUp } from "@/components/austere/motion"
 import { Container, GREY, Line, PageGrid, SectionRule } from "@/components/austere/ui"
-import { Frame } from "@/components/home/frame"
+import { SiteImage, type ImageSpec } from "@/components/home/frame"
+import { Zoomable } from "@/components/home/zoomable"
 import { FaqList } from "@/components/home/faq-list"
 import { AUDIT_CALENDLY_URL, CALENDLY_URL, CONTACT_EMAIL } from "@/lib/content"
 
@@ -47,6 +48,63 @@ const SYSTEM = [
   ["Automations.", "The manual steps, handled."],
   ["AI.", "Built into how your team already works."],
 ]
+
+const IMG = {
+  heroRoom: {
+    file: "hero-room-3d.png",
+    alt: "Isometric line drawing of a conference room with labeled AV equipment: display, video bar, table camera, ceiling speakers, ceiling microphones, and touch panel",
+    width: 2400,
+    height: 1350,
+  },
+  workDrawings: {
+    file: "work-drawings.png",
+    alt: "AV drawing set for a conference room with floor plans, wall elevations, credenza details, and a bill of materials with stage-gate sign-offs",
+    width: 2400,
+    height: 1698,
+  },
+  workStandards: {
+    file: "work-standards.png",
+    alt: "Room standard sheet with an equipment floor plan, a front wall elevation, and requirements for the electrical, low-voltage, general, and AV contractors",
+    width: 1545,
+    height: 1442,
+  },
+  systemOverview: {
+    file: "system-overview.png",
+    alt: "Project hub program view listing seven office projects with stage, health, go-live date, and percent complete, plus overdue and upcoming tasks",
+    width: 1045,
+    height: 1005,
+  },
+  systemSchedule: {
+    file: "system-schedule.png",
+    alt: "Project hub Gantt chart showing a site build schedule with tasks, milestones, and status colors",
+    width: 1545,
+    height: 1150,
+  },
+  proofHub: {
+    file: "proof-hub.png",
+    alt: "Project hub dashboard with weekly field metrics and a grid of installation photos from site",
+    width: 2335,
+    height: 1135,
+  },
+  room1: {
+    file: "room-1.jpg",
+    alt: "Finished conference room with a wood table, rust-colored chairs, dual wall displays, a video bar, and a table touch panel",
+    width: 1500,
+    height: 2000,
+  },
+  room2: {
+    file: "room-2.jpg",
+    alt: "Open lounge with a curved green sofa facing dual displays and a video bar on a patterned feature wall",
+    width: 900,
+    height: 1200,
+  },
+  room3: {
+    file: "room-3.jpg",
+    alt: "Lounge with a leather sofa and coffered wood ceiling facing dual displays and a video bar above a wood credenza",
+    width: 900,
+    height: 1200,
+  },
+} satisfies Record<string, ImageSpec>
 
 const STATS = [
   { value: "120", label: "Hours a week back to client teams" },
@@ -134,7 +192,17 @@ function Bullets({ items }: { items: string[] }) {
   )
 }
 
-function Pillar({ title, items, images }: { title: string; items: string[][]; images: { file: string; alt: string }[] }) {
+function Pillar({
+  title,
+  items,
+  images,
+  variant,
+}: {
+  title: string
+  items: string[][]
+  images: ImageSpec[]
+  variant: "screen" | "document"
+}) {
   return (
     <div className="flex flex-col gap-10">
       <InView as="h3" className={H2}>
@@ -153,10 +221,31 @@ function Pillar({ title, items, images }: { title: string; items: string[][]; im
       </InView>
       <div className="flex flex-col gap-6">
         {images.map((img) => (
-          <Frame key={img.file} file={img.file} alt={img.alt} />
+          <SiteImage key={img.file} image={img} variant={variant} zoom />
         ))}
       </div>
     </div>
+  )
+}
+
+function ProofImage({ image, zoom }: { image: ImageSpec; zoom: boolean }) {
+  const img = (
+    <img
+      src={`/images/${image.file}`}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      loading="lazy"
+      decoding="async"
+      className="block h-auto w-full rounded-md lg:max-h-[412px] lg:w-auto lg:max-w-full"
+    />
+  )
+  return zoom ? (
+    <Zoomable image={image} className="lg:w-auto lg:max-w-full">
+      {img}
+    </Zoomable>
+  ) : (
+    img
   )
 }
 
@@ -198,17 +287,13 @@ export default function Home() {
               </InView>
             </div>
 
-            <div className="relative pr-[14%] pb-[20%]">
-              <Frame file="hero-drawing.png" alt="Drawing set for an AV and IT project" priority />
-              <div className="absolute right-0 bottom-0 w-[66%] shadow-[0_30px_80px_rgba(0,0,0,0.7)]">
-                <Frame
-                  file="hero-hub.png"
-                  alt="Project hub showing every project and its status"
-                  priority
-                  className="[--i:2]"
-                />
-              </div>
-            </div>
+            <SiteImage
+              image={IMG.heroRoom}
+              variant="bare"
+              priority
+              className="lg:-mr-[12%] [--i:2]"
+              imgClassName="[mask-image:radial-gradient(ellipse_72%_72%_at_center,#000_62%,transparent_100%)]"
+            />
           </div>
 
           <InView as="ul" className="relative mt-24 grid border-y border-[#2A2A2A] md:grid-cols-3">
@@ -268,18 +353,14 @@ export default function Home() {
           <Pillar
             title="The work."
             items={WORK}
-            images={[
-              { file: "work-drawing-sheet.png", alt: "Drawing sheet for a project" },
-              { file: "work-3d-room.png", alt: "3D model of a room" },
-            ]}
+            variant="document"
+            images={[IMG.workDrawings, IMG.workStandards]}
           />
           <Pillar
             title="The system."
             items={SYSTEM}
-            images={[
-              { file: "system-hub.png", alt: "Project hub" },
-              { file: "system-automation.png", alt: "Automation workflow" },
-            ]}
+            variant="screen"
+            images={[IMG.systemOverview, IMG.systemSchedule]}
           />
         </div>
         <InView className="relative mt-28 pt-12">
@@ -299,25 +380,27 @@ export default function Home() {
         <div className="mt-20 grid gap-6 lg:grid-cols-2">
           {[
             {
-              file: "proof-hub.png",
-              alt: "Project hub built for a global entertainment company",
+              image: IMG.proofHub,
+              zoom: true,
               title: "Global entertainment company.",
               body: "They needed one place to run every AV build. We didn't sell them software. We found a platform they already owned and built their project hub on it. No new vendor. No development budget. We untangled how they worked and went live in about six months.",
             },
             {
-              file: "proof-standards.png",
-              alt: "Standards documentation for a global recruiting firm",
+              image: IMG.room1,
+              zoom: false,
               title: "Global recruiting firm. 11,000 employees. 80 offices.",
               body: "They used to hire a consultant for three to five projects a year. The rest got no documentation. Now we cover all 15 to 20, under one flat fee.",
             },
           ].map((card) => (
             <article
-              key={card.file}
+              key={card.image.file}
               className="flex flex-col overflow-hidden rounded-xl border border-[#2A2A2A] bg-[#0A0A0A]"
             >
-              <div className="p-3">
-                <Frame file={card.file} alt={card.alt} />
-              </div>
+              <InView threshold={0.15} className="fade-up p-3">
+                <div className="flex items-center justify-center rounded-lg bg-[#141414] lg:h-[460px] lg:p-6">
+                  <ProofImage image={card.image} zoom={card.zoom} />
+                </div>
+              </InView>
               <div className="flex flex-col gap-5 px-7 pt-5 pb-9 md:px-9">
                 <h3 className={H3}>{card.title}</h3>
                 <p className={BODY}>{card.body}</p>
@@ -370,7 +453,10 @@ export default function Home() {
               </p>
             </InView>
           </div>
-          <Frame file="site-photo.jpg" alt="Fluxifi on site with a client team" ratio="4 / 3" />
+          <div className="grid grid-cols-2 gap-4 md:gap-6">
+            <SiteImage image={IMG.room2} />
+            <SiteImage image={IMG.room3} className="[--i:1]" />
+          </div>
         </div>
       </Section>
 

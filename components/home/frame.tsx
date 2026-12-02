@@ -1,52 +1,57 @@
-import fs from "node:fs"
-import path from "node:path"
 import { InView } from "@/components/austere/motion"
+import { Zoomable } from "@/components/home/zoomable"
 
-function imageExists(file: string) {
-  return fs.existsSync(path.join(process.cwd(), "public", "images", file))
+export type ImageSpec = {
+  file: string
+  alt: string
+  width: number
+  height: number
+}
+
+type Variant = "bare" | "screen" | "document"
+
+const WRAPPER: Record<Variant, string> = {
+  bare: "",
+  screen: "overflow-hidden rounded-xl border border-white/10 bg-[#0A0A0A]",
+  document: "rounded-xl border border-white/10 bg-[#0A0A0A] p-4 md:p-6",
 }
 
 /**
- * Renders /images/<file> at a fixed aspect ratio. When the file is missing,
- * renders a dark frame with a thin amber border labeled with the filename.
+ * Renders /images/<file> at its natural aspect ratio. `screen` adds a thin
+ * border, `document` puts white sheets on a padded dark mat, `bare` blends
+ * straight into the page.
  */
-export function Frame({
-  file,
-  alt,
-  ratio = "16 / 10",
+export function SiteImage({
+  image,
+  variant = "screen",
+  zoom = false,
   priority = false,
   className = "",
+  imgClassName = "",
 }: {
-  file: string
-  alt: string
-  ratio?: string
+  image: ImageSpec
+  variant?: Variant
+  zoom?: boolean
   priority?: boolean
   className?: string
+  imgClassName?: string
 }) {
-  const exists = imageExists(file)
+  const img = (
+    <img
+      src={`/images/${image.file}`}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
+      decoding="async"
+      className={`block h-auto w-full ${variant === "document" ? "rounded-md" : ""} ${imgClassName}`}
+    />
+  )
 
   return (
     <InView threshold={0.15} className={`fade-up ${className}`}>
-      <div
-        className={`relative overflow-hidden rounded-xl ${
-          exists ? "border border-white/10 bg-[#0A0A0A]" : "border border-[#F4A023]/40 bg-[#0A0A0A]"
-        }`}
-        style={{ aspectRatio: ratio }}
-      >
-        {exists ? (
-          <img
-            src={`/images/${file}`}
-            alt={alt}
-            className="absolute inset-0 h-full w-full object-cover"
-            loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : "auto"}
-          />
-        ) : (
-          <div role="img" aria-label={alt} className="absolute inset-0 flex items-center justify-center p-4">
-            <span className="font-mono text-xs text-[#F4A023]/80">{file}</span>
-          </div>
-        )}
-      </div>
+      <div className={WRAPPER[variant]}>{zoom ? <Zoomable image={image}>{img}</Zoomable> : img}</div>
     </InView>
   )
 }
