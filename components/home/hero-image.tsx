@@ -16,33 +16,32 @@ const MASK_STYLE: CSSProperties = {
 }
 
 const ROOM = [
-  "M0.0,98.0 L697.0,118.0",
-  "M697.0,118.0 L1600.0,92.0",
-  "M697.0,118.0 L712.0,660.0",
-  "M0.0,832.0 L712.0,660.0",
-  "M712.0,660.0 L1600.0,898.0",
+  "M0.0,86.6 L690.8,112.0",
+  "M690.8,112.0 L1600.0,90.6",
+  "M690.8,112.0 L711.6,658.0",
+  "M0.0,835.9 L711.6,658.0",
+  "M711.6,658.0 L1600.0,907.0",
 ]
 
 const FURNITURE = [
-  { d: "M178.0,745.0 L820.0,573.0 L1215.0,658.0 L345.0,972.0 Z" },
-  { d: "M178.0,745.0 L180.0,757.0 L346.0,984.0 L345.0,972.0" },
-  { d: "M346.0,984.0 L1216.0,669.0 L1215.0,658.0" },
-  { d: "M528.0,912.0 L528.0,1042.0 L672.0,1100.0 L745.0,1082.0 L745.0,905.0", stroke: "#77777A" },
+  "M1219.7,656.7 L357.7,984.3 L173.7,747.5 L813.5,570.5 Z",
+  "M173.7,747.5 L174.7,757.5 L358.7,994.3 L357.7,984.3",
+  "M358.7,994.3 L1220.7,665.7 L1219.7,656.7",
 ]
 
 const DEVICES = [
-  "M1585.0,193.0 L1513.0,502.0 L804.0,451.0 L810.0,283.0 Z",
-  "M1074.0,252.3 L1062.0,469.6",
-  "M983.0,472.0 L1128.0,480.0 L1128.0,505.0 L983.0,497.0 Z",
+  "M1588.8,188.1 L1517.0,502.9 L802.6,456.2 L802.9,283.8 Z",
+  "M1073.2,250.9 L1054.4,472.6",
+  "M984.0,473.0 L1131.0,480.0 L1131.0,506.0 L984.0,496.0 Z",
   "M689.0,621.0 L776.0,635.0 L760.0,696.0 L748.0,702.0 L666.0,682.0 Z",
 ]
 
-const FOV = ["M1055,490 L178,745", "M1055,490 L1215,658"]
+const FOV = ["M1057.5,488.8 L173.7,747.5", "M1057.5,488.8 L1219.7,656.7"]
 
 const LABELS = [
   { line: "M1300,300 L1180,150 L1140,150", cx: 1300, cy: 300, x: 1132, y: 156, text: "Display" },
-  { line: "M1060,498 L1010,560 L970,560", cx: 1060, cy: 498, x: 962, y: 566, text: "Video bar" },
-  { line: "M725,640 L560,520 L520,520", cx: 725, cy: 640, x: 512, y: 526, text: "Touch panel" },
+  { line: "M1058,495 L1010,560 L970,560", cx: 1058, cy: 495, x: 962, y: 566, text: "Video bar" },
+  { line: "M728,647 L560,520 L520,520", cx: 728, cy: 647, x: 512, y: 526, text: "Touch panel" },
 ]
 
 function draw(start: number, duration: number): CSSProperties {
@@ -70,20 +69,19 @@ export function HeroImage({
       animate={reduce ? { scale: 1 } : { scale: 1.03 }}
       transition={reduce ? { duration: 0 } : { duration: 20, ease: EASE }}
     >
-      <div className="relative aspect-[1600/1279] max-h-full w-full" style={masked ? MASK_STYLE : undefined}>
+      <div className="relative aspect-[1600/1279] w-full" style={masked ? MASK_STYLE : undefined}>
         <Image
           src="/images/hero-room-photo.jpg"
           alt="Huddle room with two wall displays, a video bar below them, and a touch panel on the table, each outlined and labeled"
           fill
           priority={priority}
           sizes={sizes}
-          className="hero-photo object-contain object-left"
+          className="hero-photo absolute inset-0 h-full w-full object-fill"
         />
 
         <svg
           aria-hidden="true"
           viewBox="0 0 1600 1279"
-          preserveAspectRatio="xMinYMid meet"
           fill="none"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -122,15 +120,8 @@ export function HeroImage({
 
           <g className="hero-fade-out">
             <g id="furniture" stroke="#E6E6E2" strokeWidth="1.6">
-              {FURNITURE.map((p) => (
-                <path
-                  key={p.d}
-                  d={p.d}
-                  stroke={p.stroke}
-                  pathLength={1}
-                  className="hero-draw"
-                  style={draw(0.4, 0.7)}
-                />
+              {FURNITURE.map((d) => (
+                <path key={d} d={d} pathLength={1} className="hero-draw" style={draw(0.4, 0.7)} />
               ))}
             </g>
           </g>
