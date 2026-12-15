@@ -1,6 +1,7 @@
 import { CountUp, FadeUp, Hairline, RevealLines } from "@/components/fx/motion"
 import { SectionLabel } from "@/components/fx/ui"
-import { Figure } from "@/components/fx/figure"
+import { HubFigure } from "@/components/home/proof/hub-figure"
+import { CoverageFigure } from "@/components/home/proof/coverage-figure"
 
 const STATS = [
   { value: "120", label: "Hours a week back to client teams" },
@@ -14,15 +15,15 @@ const CASES = [
     label: "Case 01",
     title: "Global entertainment company.",
     body: "They needed one place to run every AV build. We didn't sell them software. We found a platform they already owned and built their project hub on it. No new vendor. No development budget. We untangled how they worked and went live in about six months.",
-    file: "proof-hub.png",
-    alt: "Project hub dashboard showing weekly install checks, devices installed, punch items, and a grid of field photos",
+    result: "6 months to live. 0 new vendors.",
+    Figure: HubFigure,
   },
   {
     label: "Case 02",
     title: "Global recruiting firm. 11,000 employees. 80 offices.",
     body: "They used to hire a consultant for three to five projects a year. The rest got no documentation. Now we cover all 15 to 20, under one flat fee.",
-    file: "system-schedule.png",
-    alt: "Program Gantt chart showing tasks, milestones, and dates for an office build",
+    result: "Every project documented. Not 1 in 4.",
+    Figure: CoverageFigure,
   },
 ]
 
@@ -69,10 +70,13 @@ export function Proof() {
               {i > 0 ? <Hairline /> : null}
               <div className="grid-12 gap-y-8 py-12 lg:py-20">
                 <FadeUp className="col-span-12 lg:col-span-7">
-                  <Figure file={c.file} alt={c.alt} sizes="(min-width: 1024px) 58vw, 100vw" />
+                  <c.Figure />
                 </FadeUp>
                 <FadeUp delay={0.1} className="col-span-12 flex flex-col gap-5 lg:col-span-5 lg:pl-8">
                   <p className="t-label">{c.label}</p>
+                  <p className="font-mono text-[36px] leading-[1.1] tracking-[-0.03em] text-foreground text-balance md:text-[56px]">
+                    {c.result}
+                  </p>
                   <h3 className="text-[clamp(26px,2.4vw,36px)] leading-[1.15] font-medium tracking-[-0.02em] text-balance">
                     {c.title}
                   </h3>
