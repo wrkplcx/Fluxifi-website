@@ -3,7 +3,7 @@ export type ImageSize = { width: number; height: number }
 // Intrinsic sizes of the files in /public/images. A file that is not listed
 // here is treated as missing and renders as a labelled placeholder frame.
 const IMAGE_SIZES: Record<string, ImageSize> = {
-  "hero-room-3d.png": { width: 2400, height: 1350 },
+  "hero-room-3d.png": { width: 2600, height: 1495 },
   "proof-hub.png": { width: 2335, height: 1135 },
   "system-overview.png": { width: 1045, height: 1005 },
   "system-schedule.png": { width: 1545, height: 1150 },
