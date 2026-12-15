@@ -4,6 +4,7 @@ export type ImageSize = { width: number; height: number }
 // here is treated as missing and renders as a labelled placeholder frame.
 const IMAGE_SIZES: Record<string, ImageSize> = {
   "hero-room-3d.png": { width: 2600, height: 1495 },
+  "work-drawings.png": { width: 2400, height: 1698 },
   "proof-hub.png": { width: 2335, height: 1135 },
   "system-overview.png": { width: 1045, height: 1005 },
   "system-schedule.png": { width: 1545, height: 1150 },

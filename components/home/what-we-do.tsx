@@ -9,7 +9,7 @@ const SERVICES: (Service & { file: string; alt: string })[] = [
     number: "01",
     title: "We do the work.",
     body: "Standards, drawings, and project management for AV, network, cabling, and security.",
-    file: "work-drawings-dark.png",
+    file: "work-drawings.png",
     alt: "AV construction drawing set with floor plans, elevations, and an equipment schedule",
   },
   {
