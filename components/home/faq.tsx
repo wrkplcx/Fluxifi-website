@@ -7,7 +7,7 @@ const QUESTIONS = [
   { q: "Are you an integrator?", a: "No. We don't install and we don't sell equipment." },
   { q: "Do you replace our team?", a: "No. We make it faster." },
   { q: "What happens after go-live?", a: "We stay. Any room problem comes to us first, and we chase the vendors." },
-  { q: "What platforms do you build on?", a: "Yours. So far, Airtable and Google Cloud." },
+  { q: "What platforms do you build on?", a: "Yours." },
   { q: "Who owns what you build?", a: "You do." },
 ]
 
