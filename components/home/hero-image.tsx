@@ -8,7 +8,7 @@ export function HeroImage({ sizes, priority = false }: { sizes: string; priority
   const reduce = useReducedMotion()
   return (
     <motion.div
-      className="w-full"
+      className="flex h-full w-full items-center"
       initial={{ scale: 1 }}
       animate={reduce ? { scale: 1 } : { scale: 1.03 }}
       transition={reduce ? { duration: 0 } : { duration: 20, ease: EASE }}
@@ -20,7 +20,7 @@ export function HeroImage({ sizes, priority = false }: { sizes: string; priority
         height={1495}
         priority={priority}
         sizes={sizes}
-        className="block h-auto w-full"
+        className="block h-auto max-h-full w-full object-contain object-left"
       />
     </motion.div>
   )

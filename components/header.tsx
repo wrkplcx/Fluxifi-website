@@ -25,7 +25,7 @@ export function Header() {
         scrolled ? "border-border bg-background" : "border-transparent bg-transparent"
       }`}
     >
-      <div className="shell flex h-16 items-center justify-between gap-8">
+      <div className="shell flex h-[72px] items-center justify-between gap-8">
         <Link href="/" className="flex items-center">
           <Image
             src="/images/fluxifi-logo.png"

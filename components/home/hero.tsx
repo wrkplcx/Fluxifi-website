@@ -13,28 +13,25 @@ const IMAGE_MASK = "linear-gradient(to right, transparent 0%, #000 25%)"
 
 export function Hero() {
   return (
-    <section
-      aria-label="Introduction"
-      className="relative flex min-h-svh flex-col overflow-x-clip lg:h-svh lg:min-h-[720px]"
-    >
-      <div aria-hidden="true" className="h-[72px] shrink-0" />
+    <section aria-label="Introduction" className="relative overflow-x-clip">
+      <div aria-hidden="true" className="h-[72px]" />
 
-      <div className="relative flex flex-1 flex-col justify-center py-12 lg:py-0">
+      <div className="shell relative lg:flex lg:h-[clamp(520px,calc(100svh_-_222px),730px)] lg:items-center">
         <div
-          className="pointer-events-none absolute inset-y-0 left-[54vw] z-0 hidden w-[58vw] items-center overflow-hidden lg:flex"
+          className="pointer-events-none absolute inset-y-0 left-[56%] z-0 hidden w-[60%] items-center lg:flex"
           style={{ maskImage: IMAGE_MASK, WebkitMaskImage: IMAGE_MASK }}
         >
-          <HeroImage priority sizes="58vw" />
+          <HeroImage priority sizes="60vw" />
         </div>
 
-        <div className="shell relative z-10 flex w-full flex-col">
+        <div className="relative z-10 flex flex-col py-12 lg:py-0">
           <FadeUp>
             <p className="t-label">For enterprise AV, IT, and workplace teams</p>
           </FadeUp>
 
           <RevealLines
             as="h1"
-            className="t-hero mt-6 text-[clamp(34px,3.9vw,64px)] leading-[1.08] lg:max-w-[58vw]"
+            className="t-hero mt-6 text-[clamp(34px,3.8cqw,96px)] leading-[1.08]"
             lineClassName="lg:w-max lg:whitespace-nowrap"
             lines={[
               "We run your AV and IT projects.",
@@ -46,7 +43,7 @@ export function Hero() {
           />
 
           <FadeUp delay={0.3} className="mt-8">
-            <p className="t-body text-muted-foreground">
+            <p className="text-[clamp(17px,1.15cqw,22px)] leading-[1.55] text-muted-foreground lg:max-w-[34cqw]">
               Standards, drawings, and project management. Projects, vendors, and budgets in one place. One call when a
               room has a problem. One flat monthly fee.
             </p>
@@ -65,16 +62,16 @@ export function Hero() {
         <HeroImage sizes="100vw" />
       </div>
 
-      <div className="shell relative z-10 w-full shrink-0">
+      <div className="shell relative z-10 lg:h-[150px]">
         <Hairline />
-        <dl className="grid grid-cols-3 gap-4 pt-8 pb-10">
+        <dl className="grid grid-cols-3 gap-4 pt-8 pb-10 lg:pb-0">
           {STATS.map((stat, i) => (
             <div key={stat.label} className={`flex flex-col gap-2 ${i > 0 ? "border-l border-border pl-4 lg:pl-8" : ""}`}>
               <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-mono text-[28px] leading-none tracking-tight text-foreground md:text-[40px]">
+              <dd className="font-mono text-[clamp(36px,2.6cqw,56px)] leading-none tracking-tight text-foreground">
                 <CountUp value={stat.value} />
               </dd>
-              <dd aria-hidden="true" className="t-label text-[12px] leading-[1.5]">
+              <dd aria-hidden="true" className="t-label">
                 {stat.label}
               </dd>
             </div>

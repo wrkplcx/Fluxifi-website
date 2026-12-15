@@ -20,7 +20,7 @@ const MYTHS = [
 
 export function Problem() {
   return (
-    <section id="problem" aria-labelledby="problem-title" className="section-pad">
+    <section id="problem" aria-labelledby="problem-title" className="section-pad lg:pt-16">
       <div className="shell flex flex-col gap-12 lg:gap-16">
         <SectionLabel number="01" name="The problem" />
         <div className="grid-12">
