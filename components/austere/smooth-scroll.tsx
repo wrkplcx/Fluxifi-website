@@ -5,9 +5,9 @@ import Lenis from "lenis"
 
 export function SmoothScroll() {
   useEffect(() => {
-    if (!document.documentElement.classList.contains("motion-ok")) return
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const lenis = new Lenis({
-      duration: 1.3,
+      duration: 1.2,
       easing: (t) => 1 - Math.pow(1 - t, 4),
       anchors: true,
     })

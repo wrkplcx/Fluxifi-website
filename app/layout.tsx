@@ -2,20 +2,25 @@ import type { Metadata, Viewport } from 'next'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { SmoothScroll } from '@/components/austere/smooth-scroll'
-import { Archivo } from 'next/font/google'
+import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import Script from 'next/script'
 import './globals.css'
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  variable: '--font-archivo',
+const geistSans = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist-sans',
+})
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
 })
 
 export const metadata: Metadata = {
-  title: "Fluxifi | Faster AV and IT Project Delivery for Enterprise Teams",
+  title: 'Fluxifi | Enterprise AV and IT Projects: Run, Systemized, Supported',
   description:
-    "Fluxifi embeds with enterprise AV and IT teams to run projects, produce drawings, and build automation on platforms you already own. One flat monthly fee.",
+    'Fluxifi does the work, builds the system behind it, and supports it after go-live. Standards, drawings, and project management for enterprise AV and IT.',
   openGraph: {
     siteName: 'Fluxifi',
     type: 'website',
@@ -23,7 +28,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#000000',
+  themeColor: '#0A0A0A',
 }
 
 export default function RootLayout({
@@ -32,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-black" suppressHydrationWarning>
+    <html lang="en" className="bg-background" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -49,7 +54,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${archivo.variable} font-sans antialiased bg-black text-white`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-background text-foreground`}>
         <SmoothScroll />
         <Header />
         <main>{children}</main>
