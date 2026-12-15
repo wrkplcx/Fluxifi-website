@@ -11,6 +11,11 @@ const IMAGE_SIZES: Record<string, ImageSize> = {
   "room-1.jpg": { width: 1500, height: 2000 },
   "room-2.jpg": { width: 900, height: 1200 },
   "room-3.jpg": { width: 900, height: 1200 },
+  "room-4.jpg": { width: 900, height: 1200 },
+  "room-5.jpg": { width: 1600, height: 1200 },
+  "room-6.jpg": { width: 1075, height: 806 },
+  "room-7.jpg": { width: 1075, height: 806 },
+  "room-8.jpg": { width: 1075, height: 806 },
 }
 
 export function getImageSize(file: string): ImageSize | null {

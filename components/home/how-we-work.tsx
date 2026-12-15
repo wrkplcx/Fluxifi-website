@@ -65,7 +65,54 @@ export function HowWeWork() {
             </FadeUp>
           </div>
         </div>
+
+        <ul aria-label="More finished rooms" className="flex flex-col gap-3 md:flex-row md:gap-4">
+          {STRIP.map((room, i) => (
+            <li
+              key={room.file}
+              style={{ "--ratio": room.ratio } as React.CSSProperties}
+              className="md:[flex:var(--ratio)_1_0%]"
+            >
+              <FadeUp delay={i * 0.08}>
+                <Figure file={room.file} alt={room.alt} sizes="(min-width: 768px) 22vw, 50vw" />
+              </FadeUp>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
 }
+
+const STRIP = [
+  {
+    file: "room-5.jpg",
+    ratio: 1600 / 1200,
+    wideOnMobile: true,
+    alt: "Open workplace lounge with dual displays and a video bar on a patterned wall, facing a curved green sofa",
+  },
+  {
+    file: "room-4.jpg",
+    ratio: 900 / 1200,
+    wideOnMobile: false,
+    alt: "Boardroom under a wood coffered ceiling with a long table, a touch panel, and a large display wall",
+  },
+  {
+    file: "room-8.jpg",
+    ratio: 1075 / 806,
+    wideOnMobile: false,
+    alt: "Corner meeting room with a wall-mounted display and camera beside a layered wave art wall",
+  },
+  {
+    file: "room-7.jpg",
+    ratio: 1075 / 806,
+    wideOnMobile: true,
+    alt: "High-floor collaboration space with curved green seating, standing tables, and a wall display",
+  },
+  {
+    file: "room-6.jpg",
+    ratio: 1075 / 806,
+    wideOnMobile: true,
+    alt: "Lounge and bar area with a wall display, lounge chairs, and banquette seating along a window wall",
+  },
+]
