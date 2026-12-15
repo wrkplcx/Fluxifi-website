@@ -3,6 +3,7 @@
 import { useRef, useState, type ReactNode } from "react"
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion"
 import { EASE } from "@/components/fx/motion"
+import { PanelActiveContext } from "@/components/home/panels/panel-frame"
 
 export type Service = { number: string; title: string; body: string }
 
@@ -62,7 +63,7 @@ export function PinnedServices({ items, images }: { items: Service[]; images: Re
                 animate={{ opacity: i === active ? 1 : 0 }}
                 transition={fade}
               >
-                {image}
+                <PanelActiveContext.Provider value={i === active}>{image}</PanelActiveContext.Provider>
               </motion.div>
             ))}
           </div>

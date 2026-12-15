@@ -41,19 +41,26 @@ export function HowWeWork() {
               </p>
             </FadeUp>
           </div>
-          <div className="col-span-12 grid grid-cols-2 gap-4 lg:col-span-6">
+          <div className="col-span-12 grid grid-cols-3 gap-3 lg:col-span-6 lg:gap-4">
             <FadeUp>
               <Figure
-                file="room-2.jpg"
-                alt="Lounge with a curved sofa facing dual displays and a video bar on a patterned feature wall"
-                sizes="(min-width: 1024px) 25vw, 50vw"
+                file="room-1.jpg"
+                alt="Finished conference room with dual wall displays, a video bar, and a touch panel on the table"
+                sizes="(min-width: 1024px) 17vw, 33vw"
               />
             </FadeUp>
             <FadeUp delay={0.1}>
               <Figure
+                file="room-2.jpg"
+                alt="Lounge with a curved sofa facing dual displays and a video bar on a patterned feature wall"
+                sizes="(min-width: 1024px) 17vw, 33vw"
+              />
+            </FadeUp>
+            <FadeUp delay={0.2}>
+              <Figure
                 file="room-3.jpg"
                 alt="Lounge with a leather sofa facing dual displays and a video bar, with a touch panel on a side table"
-                sizes="(min-width: 1024px) 25vw, 50vw"
+                sizes="(min-width: 1024px) 17vw, 33vw"
               />
             </FadeUp>
           </div>

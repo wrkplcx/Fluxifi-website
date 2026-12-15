@@ -1,30 +1,36 @@
-import { Fragment } from "react"
+import { Fragment, type ReactNode } from "react"
 import { FadeUp, RevealLines } from "@/components/fx/motion"
 import { SectionLabel } from "@/components/fx/ui"
 import { Figure } from "@/components/fx/figure"
 import { PinnedServices, type Service } from "@/components/home/pinned-services"
+import { ProgramPanel } from "@/components/home/panels/program-panel"
+import { IssuePanel } from "@/components/home/panels/issue-panel"
 
-const SERVICES: (Service & { file: string; alt: string })[] = [
+const SERVICES: (Service & { visual: (pinned: boolean) => ReactNode })[] = [
   {
     number: "01",
     title: "We do the work.",
     body: "Standards, drawings, and project management for AV, network, cabling, and security.",
-    file: "work-drawings.png",
-    alt: "AV construction drawing set with floor plans, elevations, and an equipment schedule",
+    visual: (pinned) => (
+      <Figure
+        file="work-drawings.png"
+        alt="AV construction drawing set with floor plans, elevations, and an equipment schedule"
+        fit={pinned}
+        sizes={pinned ? "(min-width: 1024px) 58vw, 100vw" : "100vw"}
+      />
+    ),
   },
   {
     number: "02",
     title: "We build the system behind it.",
     body: "Projects, vendors, and budgets in one place, not in spreadsheets and email. Built on platforms you already own.",
-    file: "system-overview.png",
-    alt: "Project hub overview listing projects with stage, health, go-live date, and percent complete, plus overdue and upcoming tasks",
+    visual: () => <ProgramPanel />,
   },
   {
     number: "03",
     title: "We support it after go-live.",
     body: "Any room problem comes to us first, and we chase the vendors so your team doesn't have to.",
-    file: "room-1.jpg",
-    alt: "Finished conference room with dual wall displays, a video bar, and a touch panel on the table",
+    visual: () => <IssuePanel />,
   },
 ]
 
@@ -56,7 +62,7 @@ export function WhatWeDo() {
       <PinnedServices
         items={items}
         images={SERVICES.map((s) => (
-          <Figure key={s.file} file={s.file} alt={s.alt} fit sizes="(min-width: 1024px) 58vw, 100vw" />
+          <Fragment key={s.number}>{s.visual(true)}</Fragment>
         ))}
       />
 
@@ -68,9 +74,7 @@ export function WhatWeDo() {
               <h3 className="text-[28px] leading-tight font-medium tracking-[-0.02em]">{s.title}</h3>
               <p className="t-body text-muted-foreground">{s.body}</p>
             </FadeUp>
-            <FadeUp>
-              <Figure file={s.file} alt={s.alt} sizes="100vw" />
-            </FadeUp>
+            <FadeUp>{s.visual(false)}</FadeUp>
           </li>
         ))}
       </ol>
