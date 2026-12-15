@@ -9,6 +9,7 @@ export function Lightbox({
   width,
   height,
   fit,
+  className,
   children,
 }: {
   src: string
@@ -16,6 +17,7 @@ export function Lightbox({
   width: number
   height: number
   fit: boolean
+  className?: string
   children: ReactNode
 }) {
   const [open, setOpen] = useState(false)
@@ -26,7 +28,9 @@ export function Lightbox({
         <button
           type="button"
           aria-label={`Open full screen: ${alt}`}
-          className={`block cursor-zoom-in text-left ${fit ? "flex h-full max-w-full items-center" : "w-full"}`}
+          className={
+            className ?? `block cursor-zoom-in text-left ${fit ? "flex h-full max-w-full items-center" : "w-full"}`
+          }
         >
           {children}
         </button>

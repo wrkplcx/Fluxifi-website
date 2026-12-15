@@ -9,7 +9,6 @@ const IMAGE_SIZES: Record<string, ImageSize> = {
   "system-overview.png": { width: 1045, height: 1005 },
   "system-schedule.png": { width: 1545, height: 1150 },
   "room-1.jpg": { width: 1500, height: 2000 },
-  "room-2.jpg": { width: 900, height: 1200 },
   "room-3.jpg": { width: 900, height: 1200 },
   "room-4.jpg": { width: 900, height: 1200 },
   "room-5.jpg": { width: 1600, height: 1200 },

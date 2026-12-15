@@ -346,6 +346,15 @@ html.lenis body {
   background-size: 100% 1px;
 }
 
+.room-tile img {
+  filter: grayscale(1) contrast(0.9);
+  transition: filter 400ms var(--ease-out-slow);
+}
+.room-tile:hover img,
+.room-tile:focus-within img {
+  filter: grayscale(0) contrast(1);
+}
+
 .pinned-live {
   display: none;
 }
