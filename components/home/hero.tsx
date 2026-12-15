@@ -9,19 +9,14 @@ const STATS = [
   { value: "$7M+", label: "In spend avoided" },
 ]
 
-const IMAGE_MASK = "linear-gradient(to right, transparent 0%, #000 25%)"
-
 export function Hero() {
   return (
     <section aria-label="Introduction" className="relative overflow-x-clip">
       <div aria-hidden="true" className="h-[72px]" />
 
       <div className="shell relative lg:flex lg:h-[clamp(520px,calc(100svh_-_222px),730px)] lg:items-center">
-        <div
-          className="pointer-events-none absolute inset-y-0 left-[56%] z-0 hidden w-[60%] items-center lg:flex"
-          style={{ maskImage: IMAGE_MASK, WebkitMaskImage: IMAGE_MASK }}
-        >
-          <HeroImage priority sizes="60vw" />
+        <div className="pointer-events-none absolute inset-y-0 left-[56%] z-0 hidden w-[60%] items-center lg:flex">
+          <HeroImage priority masked sizes="60vw" />
         </div>
 
         <div className="relative z-10 flex flex-col py-12 lg:py-0">
