@@ -503,10 +503,20 @@ html.lenis body {
 
 .issue-ring {
   animation: issue-ring 1.8s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .issue-ring {
-    animation: none;
   }
-}
+
+@keyframes room-pulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+  }
+
+.room-pulse {
+  animation: room-pulse 2s ease-in-out infinite;
+  }
+  
+@media (prefers-reduced-motion: reduce) {
+.issue-ring,
+.room-pulse {
+  animation: none;
+  }
+  }
