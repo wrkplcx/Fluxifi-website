@@ -101,7 +101,15 @@ function splitValue(value: string) {
   }
 }
 
-  export function FadeIn({ children, className = "" }: { children: ReactNode; className?: string }) {
+  export function FadeIn({
+  children,
+  className = "",
+  delay = 0,
+  }: {
+  children: ReactNode
+  className?: string
+  delay?: number
+  }) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.5 })
   const reduce = useReducedMotion()
@@ -113,7 +121,7 @@ function splitValue(value: string) {
   className={`inline-block ${className}`}
   initial={{ opacity: 0 }}
   animate={{ opacity: shown ? 1 : 0 }}
-  transition={reduce ? { duration: 0 } : { duration: 0.8, ease: EASE }}
+  transition={reduce ? { duration: 0 } : { duration: 0.8, ease: EASE, delay }}
   >
   {children}
   </motion.span>

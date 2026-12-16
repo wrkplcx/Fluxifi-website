@@ -3,10 +3,24 @@ import { CountUp, FadeIn, FadeUp, Hairline, RevealLines } from "@/components/fx/
 import { PrimaryButton, TextLink } from "@/components/fx/ui"
 import { HeroImage } from "@/components/home/hero-image"
 
-const STATS = [
-  { value: "42", label: "Projects under management" },
+const COUNT_DURATION = 0.8
+
+type Stat = {
+  value: string | null
+  suffixAfterCount?: string
+  unit?: string
+  srValue?: string
+  label: string
+}
+
+const STATS: Stat[] = [
+  { value: "$13M", suffixAfterCount: "+", label: "In projects under management, across 42 projects" },
   { value: "2M", unit: "sq ft", label: "Designed and delivered across 100+ projects" },
-  { value: "120", unit: "hours", label: "Handed back to each client team, every month" },
+  {
+    value: "120",
+    unit: "hours",
+    label: "Handed back to each client team, every week. That\u2019s three full-time people.",
+  },
   {
     value: null,
     srValue: "5 roles to 1",
@@ -80,7 +94,7 @@ export function Hero() {
       <div className="relative z-10 bg-background lg:shrink-0">
         <div className="shell lg:h-[140px]">
           <Hairline />
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-8 pt-8 pb-10 lg:grid-cols-4 lg:pb-0">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-8 pt-8 pb-10 lg:grid-cols-[1fr_1fr_1.3fr_1fr] lg:pb-0">
             {STATS.map((stat, i) => (
               <div
                 key={stat.label}
@@ -92,7 +106,12 @@ export function Hero() {
                 <dd className="flex items-baseline gap-2 font-mono text-[clamp(24px,7vw,30px)] leading-none tracking-tight whitespace-nowrap text-foreground lg:text-[clamp(28px,2.2cqw,48px)]">
                   {stat.value ? (
                     <>
-                      <CountUp value={stat.value} duration={0.8} />
+                      <span className="inline-flex items-baseline">
+                        <CountUp value={stat.value} duration={COUNT_DURATION} />
+                        {stat.suffixAfterCount && (
+                          <FadeIn delay={COUNT_DURATION}>{stat.suffixAfterCount}</FadeIn>
+                        )}
+                      </span>
                       {stat.unit && <span className="t-label">{stat.unit}</span>}
                     </>
                   ) : (
