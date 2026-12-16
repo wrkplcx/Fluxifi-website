@@ -16,7 +16,7 @@ export function HubFigure() {
       caption="FIG. 06 / PROJECT HUB, SINCE LAUNCH"
       label="Project hub since launch: 385 rooms closed out, 15,534 checks recorded, 3,192 assets tracked, 2,755 items photo-documented."
     >
-      <dl className="grid flex-1 grid-cols-2">
+      <dl className="grid grid-cols-2">
         {STATS.map((s, i) => (
           <div
             key={s.label}

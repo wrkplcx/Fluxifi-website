@@ -21,7 +21,7 @@ export function HowWeWork() {
               <p className="t-body text-pretty text-background/75">
                 Consultants write a report and leave. We embed with your team, use your tools, and ship{" "}
                 <WordJumbler
-                  words={["systems", "rooms", "projects", "programs", "standards", "strategy"]}
+                  words={["systems", "rooms", "projects", "programs", "standards"]}
                   className="font-medium text-background"
                 />
               </p>
