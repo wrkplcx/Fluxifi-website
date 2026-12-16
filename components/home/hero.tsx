@@ -25,15 +25,12 @@ const KEY = [
 export function Hero() {
   return (
     <section aria-label="Introduction" className="relative overflow-x-clip">
-      <div aria-hidden="true" className="h-[72px]" />
-
-      <div className="shell relative lg:flex lg:h-[max(520px,calc(100svh_-_222px))] lg:items-center">
-        <div className="pointer-events-none absolute inset-y-0 left-[56%] z-0 hidden w-[60%] items-center overflow-hidden lg:flex">
-          <HeroImage priority masked sizes="60vw" />
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[15%] bg-gradient-to-b from-transparent to-background" />
+      <div className="relative pt-[72px] lg:flex lg:h-[clamp(640px,calc(100svh_-_140px),980px)] lg:items-center">
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[55%] overflow-hidden lg:block">
+          <HeroImage priority cover sizes="55vw" />
         </div>
 
-        <div className="relative z-10 flex flex-col py-12 lg:py-0">
+        <div className="shell relative z-10 flex w-full flex-col py-12 lg:py-0">
           <FadeUp>
             <p className="t-label">For in-house AV and IT teams at multi-site enterprises</p>
           </FadeUp>
@@ -79,7 +76,7 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 bg-background">
-        <div className="shell lg:h-[150px]">
+        <div className="shell lg:h-[140px]">
           <Hairline />
           <dl className="grid grid-cols-2 gap-x-4 gap-y-8 pt-8 pb-10 lg:grid-cols-4 lg:pb-0">
             {STATS.map((stat, i) => (

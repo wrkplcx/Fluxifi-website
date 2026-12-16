@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "framer-motion"
 import { EASE } from "@/components/fx/motion"
 
 const EDGE_MASK =
-  "linear-gradient(to right, transparent 0%, #000 25%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%)"
+  "linear-gradient(to right, transparent 0%, #000 25%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%)"
 
 const MASK_STYLE: CSSProperties = {
   maskImage: EDGE_MASK,
@@ -41,7 +41,7 @@ const FOV = ["M1057.5,488.8 L173.7,747.5", "M1057.5,488.8 L1219.7,656.7"]
 const LABELS = [
   { line: "M900,330 L860,270 L820,270", cx: 900, cy: 330, x: 812, y: 276, text: "Display" },
   { line: "M1058,495 L1010,560 L970,560", cx: 1058, cy: 495, x: 962, y: 566, text: "Video bar" },
-  { line: "M728,647 L560,520 L520,520", cx: 728, cy: 647, x: 512, y: 526, text: "Touch panel" },
+  { line: "M728,647 L800,770 L840,770", cx: 728, cy: 647, x: 848, y: 776, text: "Touch panel", anchor: "start" },
 ]
 
 function draw(start: number, duration: number): CSSProperties {
@@ -51,11 +51,11 @@ function draw(start: number, duration: number): CSSProperties {
 export function HeroImage({
   sizes,
   priority = false,
-  masked = false,
+  cover = false,
 }: {
   sizes: string
   priority?: boolean
-  masked?: boolean
+  cover?: boolean
 }) {
   const reduce = useReducedMotion()
   const uid = useId().replace(/:/g, "")
@@ -69,19 +69,25 @@ export function HeroImage({
       animate={reduce ? { scale: 1 } : { scale: 1.03 }}
       transition={reduce ? { duration: 0 } : { duration: 20, ease: EASE }}
     >
-      <div className="relative aspect-[1600/1279] w-full" style={masked ? MASK_STYLE : undefined}>
+      <div
+        className={cover ? "relative h-full w-full" : "relative aspect-[1600/1279] w-full"}
+        style={cover ? MASK_STYLE : undefined}
+      >
         <Image
           src="/images/hero-room-photo.jpg"
           alt="Huddle room with two wall displays, a video bar below them, and a touch panel on the table, each outlined and labeled"
           fill
           priority={priority}
           sizes={sizes}
-          className="hero-photo absolute inset-0 h-full w-full object-fill"
+          className={`hero-photo absolute inset-0 h-full w-full ${
+            cover ? "object-cover object-[right_center]" : "object-fill"
+          }`}
         />
 
         <svg
           aria-hidden="true"
           viewBox="0 0 1600 1279"
+          preserveAspectRatio={cover ? "xMaxYMid slice" : "xMidYMid meet"}
           fill="none"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -147,7 +153,7 @@ export function HeroImage({
               <g key={l.text}>
                 <path d={l.line} opacity="0.75" fill="none" />
                 <circle cx={l.cx} cy={l.cy} r="3.5" stroke="none" />
-                <text x={l.x} y={l.y} stroke="none" textAnchor="end">
+                <text x={l.x} y={l.y} stroke="none" textAnchor={l.anchor ?? "end"}>
                   {l.text}
                 </text>
               </g>

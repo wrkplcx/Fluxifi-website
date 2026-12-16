@@ -28,12 +28,12 @@ export function Header() {
       <div className="shell flex h-[72px] items-center justify-between gap-8">
         <Link href="/" className="flex items-center">
           <Image
-            src="/images/fluxifi-logo.png"
+            src="/images/fluxifi-logo-light.png"
             alt="Fluxifi"
-            width={280}
-            height={158}
+            width={651}
+            height={168}
             priority
-            className="h-10 w-auto"
+            className="h-6 w-auto md:h-7"
           />
         </Link>
 
