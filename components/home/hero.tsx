@@ -44,7 +44,7 @@ export function Hero() {
           <HeroImage priority cover sizes="50vw" />
         </div>
 
-        <div className="shell relative z-10 py-12 lg:py-0">
+        <div className="shell relative z-10 pt-8 pb-12 lg:py-0">
           <div className="flex flex-col lg:max-w-[min(46vw,calc(50vw_-_max(4vw,calc((100vw_-_1920px)/2))_-_32px))]">
           <FadeUp>
             <p className="t-label">For in-house AV and IT teams at multi-site enterprises</p>
@@ -64,7 +64,11 @@ export function Hero() {
             ]}
           />
 
-          <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-[clamp(16px,1.7vw,24px)]">
+          <div className="order-3 mx-[calc(50%-50vw)] mt-8 lg:hidden">
+            <HeroImage priority sizes="100vw" />
+          </div>
+
+          <ul className="order-4 mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:order-none lg:mt-8 lg:gap-[clamp(16px,1.7vw,24px)]">
             {KEY.map((item, i) => (
               <li key={item.label}>
                 <FadeUp delay={i * LINE_STAGGER} className="flex flex-col gap-3 border-t border-border pt-4">
@@ -77,7 +81,7 @@ export function Hero() {
             ))}
           </ul>
 
-          <FadeUp delay={0.4} className="mt-8 flex flex-wrap items-center gap-8">
+          <FadeUp delay={0.4} className="order-2 mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 lg:order-none lg:gap-8">
             <PrimaryButton href={CALENDLY_URL}>Book a 20-minute call</PrimaryButton>
             <TextLink href="#what-we-do" className="text-[15px] font-medium text-foreground">
               See what we do
@@ -85,10 +89,6 @@ export function Hero() {
           </FadeUp>
           </div>
         </div>
-      </div>
-
-      <div className="pb-12 lg:hidden">
-        <HeroImage sizes="100vw" />
       </div>
 
       <div className="relative z-10 bg-background lg:shrink-0">
