@@ -89,9 +89,14 @@ export function Hairline({ className = "bg-border" }: { className?: string }) {
 }
 
 function splitValue(value: string) {
-  const match = value.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/)
+  const match = value.match(/^(\D*)(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(.*)$/)
   if (!match) return null
-  return { prefix: match[1], target: Number(match[2]), suffix: match[3] }
+  return {
+    prefix: match[1],
+    target: Number(match[2].replace(/,/g, "")),
+    grouped: match[2].includes(","),
+    suffix: match[3],
+  }
 }
 
   export function FadeIn({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -140,7 +145,8 @@ function splitValue(value: string) {
 
   if (!parts) return <span className={className}>{value}</span>
 
-  const display = reduce ? value : `${parts.prefix}${current}${parts.suffix}`
+  const number = parts.grouped ? current.toLocaleString("en-US") : String(current)
+  const display = reduce ? value : `${parts.prefix}${number}${parts.suffix}`
 
   return (
     <span ref={ref} className={`relative inline-block tabular-nums ${className}`}>

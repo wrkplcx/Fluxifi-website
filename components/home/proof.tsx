@@ -14,8 +14,8 @@ const CASES = [
   {
     label: "Case 01",
     title: "Global entertainment company.",
-    body: "They needed one place to run every AV build. We didn't sell them software. We found a platform they already owned and built their project hub on it. No new vendor. No development budget. We untangled how they worked and went live in about six months.",
-    result: "6 months to live. 0 new vendors.",
+    body: "We untangled how they worked and went live in about six months. Since launch:",
+    result: "385 rooms closed. Every check on record.",
     Figure: HubFigure,
   },
   {
