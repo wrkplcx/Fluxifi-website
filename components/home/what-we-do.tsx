@@ -29,7 +29,7 @@ const SERVICES: (Service & { visual: (pinned: boolean) => ReactNode })[] = [
   {
     number: "03",
     title: "We support it after go-live.",
-    body: "Any room problem comes to us first, and we chase the vendors so your team doesn't have to.",
+    body: "The rooms and the system. Any problem comes to us first, and we chase the vendors so your team doesn't have to.",
     visual: () => <IssuePanel />,
   },
 ]

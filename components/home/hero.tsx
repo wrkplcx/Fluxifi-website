@@ -34,7 +34,7 @@ export function Hero() {
               <span key="l2" className="text-primary">
                 Build one system for all of it.
               </span>,
-              "And support every room after go-live.",
+              "And support what we build.",
             ]}
           />
 
