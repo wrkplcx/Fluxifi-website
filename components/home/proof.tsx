@@ -18,8 +18,8 @@ const CASES = [
     label: "Case 02",
     client: "Global recruiting firm",
     scale: "11,000 employees. 80 offices.",
-    body: "They used to hire a consultant for three to five projects a year. The rest got no documentation. Now we cover all 15 to 20, under one flat fee.",
-    result: "Every project documented. Not 1 in 4.",
+    body: "They had drawings and project management on 3 to 5 projects a year. The rest went without. Now all 15 to 20 get both.",
+    result: "Every project documented and managed. Not 3 to 5 a year.",
     Figure: CoverageFigure,
   },
 ]
