@@ -1,35 +1,25 @@
-import { Header } from "@/components/header"
-import { Hero } from "@/components/hero"
-import { TransitionLine } from "@/components/transition-line"
-import { Problem } from "@/components/problem"
-import { Solution } from "@/components/solution"
-import { TwoPaths } from "@/components/two-paths"
-import { CoordinationSystem } from "@/components/coordination-system"
-import { Services } from "@/components/services"
-import { Industries } from "@/components/industries"
-import { Results } from "@/components/results"
-import { ROICalculator } from "@/components/roi-calculator"
-import { CTA } from "@/components/cta"
-import { Footer } from "@/components/footer"
+import { Hero } from "@/components/home/hero"
+import { WhoItsFor } from "@/components/home/who-its-for"
+import { Problem } from "@/components/home/problem"
+import { WhatWeDo } from "@/components/home/what-we-do"
+import { Proof } from "@/components/home/proof"
+import { HowWeWork } from "@/components/home/how-we-work"
+import { Offer } from "@/components/home/offer"
+import { Faq } from "@/components/home/faq"
+import { Close } from "@/components/home/close"
 
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <Header />
-      <main>
-        <Hero />
-        <TransitionLine />
-        <Problem />
-        <Solution />
-        <TwoPaths />
-        <CoordinationSystem />
-        <Services />
-        <Industries />
-        <Results />
-        <ROICalculator />
-        <CTA />
-      </main>
-      <Footer />
+      <Hero />
+      <WhoItsFor />
+      <Problem />
+      <WhatWeDo />
+      <Proof />
+      <HowWeWork />
+      <Offer />
+      <Faq />
+      <Close />
     </>
   )
 }
