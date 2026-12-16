@@ -37,7 +37,7 @@ const SERVICES: (Service & { visual: (pinned: boolean) => ReactNode })[] = [
 const CLOSING = [
   ["We do the work,", " so we know what to build."],
   ["We build it,", " so the work gets faster."],
-  ["We support it,", " so we live with the result."],
+  ["We support it,", " so the work gets better."],
 ]
 
 export function WhatWeDo() {
