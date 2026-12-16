@@ -1,4 +1,5 @@
 import { Hero } from "@/components/home/hero"
+import { WhoItsFor } from "@/components/home/who-its-for"
 import { Problem } from "@/components/home/problem"
 import { WhatWeDo } from "@/components/home/what-we-do"
 import { Proof } from "@/components/home/proof"
@@ -11,6 +12,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <WhoItsFor />
       <Problem />
       <WhatWeDo />
       <Proof />

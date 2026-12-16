@@ -11,7 +11,8 @@ type Tile = {
 }
 
 // Desktop uses a 6-track grid so row 3 can split into two 1.5-column tiles.
-// room-4 has no aspect ratio on desktop: it stretches to room-5's row height.
+// The 1-column tiles in rows 1 and 2 drop their aspect ratio on desktop so they
+// stretch to the height set by the 2-column tile beside them.
 const TILES: Tile[] = [
   {
     file: "room-5.jpg",
@@ -26,22 +27,16 @@ const TILES: Tile[] = [
     sizes: "(min-width: 1024px) 19vw, (min-width: 768px) 50vw, 100vw",
   },
   {
-    file: "room-1.jpg",
-    alt: "Finished conference room with dual wall displays, a video bar, and a touch panel on the table",
-    className: "aspect-[4/3] lg:col-span-2",
-    sizes: "(min-width: 1024px) 19vw, (min-width: 768px) 50vw, 100vw",
-  },
-  {
     file: "room-3.jpg",
     alt: "Lounge with a leather sofa facing dual displays and a video bar, with a touch panel on a side table",
-    className: "aspect-[4/3] lg:col-span-2",
+    className: "aspect-[4/3] lg:col-span-2 lg:aspect-auto",
     sizes: "(min-width: 1024px) 19vw, (min-width: 768px) 50vw, 100vw",
   },
   {
     file: "room-6.jpg",
     alt: "Lounge and bar area with a wall display, lounge chairs, and banquette seating along a window wall",
-    className: "aspect-[4/3] lg:col-span-2",
-    sizes: "(min-width: 1024px) 19vw, (min-width: 768px) 50vw, 100vw",
+    className: "aspect-[16/10] md:col-span-2 lg:col-span-4",
+    sizes: "(min-width: 1024px) 38vw, 100vw",
   },
   {
     file: "room-7.jpg",
