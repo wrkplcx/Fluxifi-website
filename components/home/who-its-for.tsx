@@ -1,9 +1,10 @@
 import { FadeUp, Hairline, RevealLines } from "@/components/fx/motion"
 
 const LINES = [
-  "You run AV and IT across every office.",
+  "You run AV, network, cabling, and security across all your locations.",
   "You have more projects than people.",
-  "Every integrator, architect, and landlord comes to you for answers.",
+  "The architect, the GC, the MEP engineer, the integrator, and the landlord all need answers from you.",
+  "So do facilities, security, real estate, and the executives who want it done by Monday.",
 ]
 
 export function WhoItsFor() {
@@ -19,7 +20,7 @@ export function WhoItsFor() {
             <RevealLines
               as="h2"
               className="t-section text-balance"
-              lines={["Built for the team that owns every room and every build."]}
+              lines={["Built for the team every project lands on."]}
             />
           </div>
 
