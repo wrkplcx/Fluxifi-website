@@ -26,19 +26,13 @@ export function Header() {
     >
       <div className="shell flex h-[72px] items-center justify-between gap-8">
         <Link href="/" aria-label="Fluxifi home" className="flex items-center">
-          <span
-            aria-hidden="true"
-            className="block h-[1em] w-[3.9em] bg-foreground text-[18px] md:text-[20px]"
-            style={{
-              maskImage: "url(/images/fluxifi-logo.png)",
-              WebkitMaskImage: "url(/images/fluxifi-logo.png)",
-              maskSize: "4.92em 2.77em",
-              WebkitMaskSize: "4.92em 2.77em",
-              maskPosition: "-0.48em -0.895em",
-              WebkitMaskPosition: "-0.48em -0.895em",
-              maskRepeat: "no-repeat",
-              WebkitMaskRepeat: "no-repeat",
-            }}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/fluxifi-logo-nav.png"
+            alt=""
+            width={621}
+            height={160}
+            className="block h-[18px] w-auto md:h-5"
           />
         </Link>
 
