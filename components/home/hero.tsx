@@ -1,13 +1,13 @@
 import { CALENDLY_URL } from "@/lib/content"
-import { CountUp, FadeUp, Hairline, RevealLines } from "@/components/fx/motion"
+import { CountUp, FadeIn, FadeUp, Hairline, RevealLines } from "@/components/fx/motion"
 import { PrimaryButton, TextLink } from "@/components/fx/ui"
 import { HeroImage } from "@/components/home/hero-image"
 
 const STATS = [
-  { value: "42", label: "Projects under management today" },
-  { value: "120", label: "Hours a week back to client teams" },
-  { value: "98%", label: "Of projects on time" },
-  { value: "$7M+", label: "In spend avoided" },
+  { value: "42", label: "Projects under management", count: true },
+  { value: "2M sq ft", label: "Designed and delivered across 100+ projects", count: true },
+  { value: "120 hours", label: "Handed back to each client team, every month", count: true },
+  { value: "5 roles. 1 fee.", label: "Project manager, designer, drafter, developer, support team", count: false },
 ]
 
 export function Hero() {
@@ -32,7 +32,7 @@ export function Hero() {
             lines={[
               "We run your AV and IT projects.",
               <span key="l2" className="text-primary">
-                Build the system that tracks them.
+                Build one system for all of it.
               </span>,
               "And support every room after go-live.",
             ]}
@@ -40,10 +40,10 @@ export function Hero() {
 
           <FadeUp delay={0.3} className="mt-8">
             <p className="text-[clamp(17px,1.15cqw,22px)] leading-[1.55] text-muted-foreground lg:max-w-[34cqw]">
-              Standards, drawings, and project management, with every project, vendor, and budget in one place. One
-              flat monthly fee.
+              Standards, drawings, and project management, with every project, vendor, budget, and device in one
+              place. One flat monthly fee.
             </p>
-            <p className="t-label mt-6 text-muted-foreground">AV. Network. Cabling. Security.</p>
+            <p className="t-label mt-6 text-muted-foreground">AV. NETWORK. CABLING. SECURITY.</p>
           </FadeUp>
 
           <FadeUp delay={0.4} className="mt-10 flex flex-wrap items-center gap-8">
@@ -70,8 +70,8 @@ export function Hero() {
               }`}
             >
               <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-mono text-[clamp(36px,2.6cqw,56px)] leading-none tracking-tight text-foreground">
-                <CountUp value={stat.value} />
+              <dd className="font-mono text-[clamp(15px,4vw,30px)] lg:text-[clamp(22px,1.9cqw,44px)] leading-none tracking-tight whitespace-nowrap text-foreground">
+                {stat.count ? <CountUp value={stat.value} duration={0.8} /> : <FadeIn>{stat.value}</FadeIn>}
               </dd>
               <dd aria-hidden="true" className="t-label">
                 {stat.label}

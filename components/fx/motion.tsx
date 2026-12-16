@@ -94,17 +94,44 @@ function splitValue(value: string) {
   return { prefix: match[1], target: Number(match[2]), suffix: match[3] }
 }
 
-export function CountUp({ value, className = "" }: { value: string; className?: string }) {
+  export function FadeIn({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.5 })
+  const reduce = useReducedMotion()
+  const shown = inView || reduce
+
+  return (
+  <motion.span
+  ref={ref}
+  className={`inline-block ${className}`}
+  initial={{ opacity: 0 }}
+  animate={{ opacity: shown ? 1 : 0 }}
+  transition={reduce ? { duration: 0 } : { duration: 0.8, ease: EASE }}
+  >
+  {children}
+  </motion.span>
+  )
+  }
+
+  export function CountUp({
+  value,
+  className = "",
+  duration = 0.9,
+  }: {
+  value: string
+  className?: string
+  duration?: number
+  }) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.5 })
   const reduce = useReducedMotion()
   const parts = splitValue(value)
   const [current, setCurrent] = useState(0)
-
+  
   useEffect(() => {
-    if (!parts || !inView || reduce) return
-    const controls = animate(0, parts.target, {
-      duration: 0.9,
+  if (!parts || !inView || reduce) return
+  const controls = animate(0, parts.target, {
+  duration,
       ease: EASE,
       onUpdate: (v) => setCurrent(Math.round(v)),
     })
