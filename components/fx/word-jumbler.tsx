@@ -65,7 +65,7 @@ export function WordJumbler({ words, interval = 2400, className = "" }: WordJumb
           {word}
         </span>
       ))}
-      <span aria-hidden="true" className="col-start-1 row-start-1">
+      <span aria-hidden="true" className="col-start-1 row-start-1 whitespace-nowrap [contain:inline-size]">
         {text}
       </span>
       <span className="sr-only">{words.join(", ")}</span>

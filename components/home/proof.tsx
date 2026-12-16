@@ -69,31 +69,27 @@ export function Proof() {
           </div>
         </FadeUp>
 
-        <div className="mt-12 grid grid-cols-1 gap-y-20 lg:mt-24 lg:grid-cols-2 lg:gap-x-16">
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:mt-24 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-0">
           {CASES.map((c, i) => (
             <FadeUp
               key={c.label}
               delay={i * 0.1}
-              className="grid gap-y-8 lg:row-span-3 lg:grid-rows-subgrid"
+              className="flex flex-col gap-6 border border-border p-6 lg:row-span-7 lg:grid lg:grid-rows-subgrid lg:gap-y-6 lg:p-8"
             >
               <article aria-label={`${c.label}: ${c.client}`} className="contents">
-                <div className="flex flex-col gap-4">
-                  <p className="t-label">{c.client}</p>
-                  <p className="text-[clamp(26px,2.4vw,36px)] leading-[1.15] font-medium tracking-[-0.02em] text-muted-foreground text-balance">
-                    {c.scale}
-                  </p>
-                </div>
+                <p className="t-label">{c.client}</p>
+                <p className="text-[clamp(26px,2.4vw,36px)] leading-[1.15] font-medium tracking-[-0.02em] text-muted-foreground text-balance">
+                  {c.scale}
+                </p>
                 <Hairline />
-                <div className="flex flex-col gap-8">
-                  <div className="flex flex-col gap-5">
-                    <p className="t-label">{c.label}</p>
-                    <h3 className="font-mono text-[36px] leading-[1.1] tracking-[-0.03em] text-foreground text-balance md:text-[48px]">
-                      {c.result}
-                    </h3>
-                    <p className="t-body text-muted-foreground">{c.body}</p>
-                  </div>
-                  <c.Figure />
+                <div className="flex flex-col gap-5 self-start">
+                  <p className="t-label">{c.label}</p>
+                  <h3 className="font-mono text-[36px] leading-[1.1] tracking-[-0.03em] text-foreground text-balance md:text-[48px]">
+                    {c.result}
+                  </h3>
                 </div>
+                <p className="t-body self-start text-muted-foreground">{c.body}</p>
+                <c.Figure />
               </article>
             </FadeUp>
           ))}
