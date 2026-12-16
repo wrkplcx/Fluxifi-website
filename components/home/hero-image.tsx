@@ -39,7 +39,7 @@ const DEVICES = [
 const FOV = ["M1057.5,488.8 L173.7,747.5", "M1057.5,488.8 L1219.7,656.7"]
 
 const LABELS = [
-  { line: "M1300,300 L1180,150 L1140,150", cx: 1300, cy: 300, x: 1132, y: 156, text: "Display" },
+  { line: "M900,330 L860,270 L820,270", cx: 900, cy: 330, x: 812, y: 276, text: "Display" },
   { line: "M1058,495 L1010,560 L970,560", cx: 1058, cy: 495, x: 962, y: 566, text: "Video bar" },
   { line: "M728,647 L560,520 L520,520", cx: 728, cy: 647, x: 512, y: 526, text: "Touch panel" },
 ]

@@ -4,18 +4,22 @@ import { PrimaryButton, TextLink } from "@/components/fx/ui"
 import { HeroImage } from "@/components/home/hero-image"
 
 const STATS = [
-  { value: "42", label: "Projects under management", count: true },
-  { value: "2M sq ft", label: "Designed and delivered across 100+ projects", count: true },
-  { value: "120 hours", label: "Handed back to each client team, every month", count: true },
-  { value: "5 roles. 1 fee.", label: "Project manager, designer, drafter, developer, support team", count: false },
+  { value: "42", label: "Projects under management" },
+  { value: "2M", unit: "sq ft", label: "Designed and delivered across 100+ projects" },
+  { value: "120", unit: "hours", label: "Handed back to each client team, every month" },
+  {
+    value: null,
+    srValue: "5 roles to 1",
+    label: "Roles for one fee: project manager, designer, drafter, developer, support team",
+  },
 ]
 
 const LINE_STAGGER = 0.12
 
 const KEY = [
-  { label: "01 / The work", body: "Standards, drawings, and project management." },
-  { label: "02 / The system", body: "Every project, vendor, budget, and device in one place." },
-  { label: "03 / The support", body: "Any problem comes to us first. We chase the vendors." },
+  { label: "The work", body: "Standards, drawings, and project management." },
+  { label: "The system", body: "Every project, vendor, budget, and device in one place." },
+  { label: "The support", body: "Any problem comes to us first. We chase the vendors." },
 ]
 
 export function Hero() {
@@ -24,8 +28,9 @@ export function Hero() {
       <div aria-hidden="true" className="h-[72px]" />
 
       <div className="shell relative lg:flex lg:h-[clamp(520px,calc(100svh_-_222px),730px)] lg:items-center">
-        <div className="pointer-events-none absolute inset-y-0 left-[56%] z-0 hidden w-[60%] items-center lg:flex">
+        <div className="pointer-events-none absolute inset-y-0 left-[56%] z-0 hidden w-[60%] items-center overflow-hidden lg:flex">
           <HeroImage priority masked sizes="60vw" />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[15%] bg-gradient-to-b from-transparent to-background" />
         </div>
 
         <div className="relative z-10 flex flex-col py-12 lg:py-0">
@@ -60,11 +65,7 @@ export function Hero() {
             ))}
           </ul>
 
-          <FadeUp delay={0.36} className="mt-6">
-            <p className="t-label text-muted-foreground">ONE FLAT MONTHLY FEE. AV. NETWORK. CABLING. SECURITY.</p>
-          </FadeUp>
-
-          <FadeUp delay={0.4} className="mt-10 flex flex-wrap items-center gap-8">
+          <FadeUp delay={0.4} className="mt-8 flex flex-wrap items-center gap-8">
             <PrimaryButton href={CALENDLY_URL}>Book a 20-minute call</PrimaryButton>
             <TextLink href="#what-we-do" className="text-[15px] font-medium text-foreground">
               See what we do
@@ -77,26 +78,40 @@ export function Hero() {
         <HeroImage sizes="100vw" />
       </div>
 
-      <div className="shell relative z-10 lg:h-[150px]">
-        <Hairline />
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-8 pt-8 pb-10 lg:grid-cols-4 lg:pb-0">
-          {STATS.map((stat, i) => (
-            <div
-              key={stat.label}
-              className={`flex flex-col gap-2 border-border ${i % 2 === 1 ? "border-l pl-4" : ""} ${
-                i > 0 ? "lg:border-l lg:pl-8" : ""
-              }`}
-            >
-              <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-mono text-[clamp(15px,4vw,30px)] lg:text-[clamp(22px,1.9cqw,44px)] leading-none tracking-tight whitespace-nowrap text-foreground">
-                {stat.count ? <CountUp value={stat.value} duration={0.8} /> : <FadeIn>{stat.value}</FadeIn>}
-              </dd>
-              <dd aria-hidden="true" className="t-label">
-                {stat.label}
-              </dd>
-            </div>
-          ))}
-        </dl>
+      <div className="relative z-10 bg-background">
+        <div className="shell lg:h-[150px]">
+          <Hairline />
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-8 pt-8 pb-10 lg:grid-cols-4 lg:pb-0">
+            {STATS.map((stat, i) => (
+              <div
+                key={stat.label}
+                className={`flex flex-col gap-2 border-border ${i % 2 === 1 ? "border-l pl-4" : ""} ${
+                  i > 0 ? "lg:border-l lg:pl-8" : ""
+                }`}
+              >
+                <dt className="sr-only">{stat.label}</dt>
+                <dd className="flex items-baseline gap-2 font-mono text-[clamp(24px,7vw,30px)] leading-none tracking-tight whitespace-nowrap text-foreground lg:text-[clamp(28px,2.2cqw,48px)]">
+                  {stat.value ? (
+                    <>
+                      <CountUp value={stat.value} duration={0.8} />
+                      {stat.unit && <span className="t-label">{stat.unit}</span>}
+                    </>
+                  ) : (
+                    <FadeIn>
+                      <span className="sr-only">{stat.srValue}</span>
+                      <span aria-hidden="true">
+                        5 <span className="text-primary">{"\u2192"}</span> 1
+                      </span>
+                    </FadeIn>
+                  )}
+                </dd>
+                <dd aria-hidden="true" className="t-label">
+                  {stat.label}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   )
