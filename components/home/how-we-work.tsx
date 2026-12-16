@@ -1,6 +1,7 @@
 import { FadeUp, RevealLines } from "@/components/fx/motion"
 import { SectionLabel } from "@/components/fx/ui"
 import { RoomGallery } from "@/components/home/room-gallery"
+import { WordJumbler } from "@/components/fx/word-jumbler"
 
 export function HowWeWork() {
   return (
@@ -18,7 +19,12 @@ export function HowWeWork() {
             </div>
             <FadeUp>
               <p className="t-body text-pretty text-background/75">
-                Consultants write a report and leave. We embed with your team, use your tools, and ship the work.
+                Consultants write a report and leave. We embed with your team, use your tools, and ship{" "}
+                <WordJumbler
+                  words={["systems", "rooms", "projects", "programs", "standards", "strategy"]}
+                  className="font-medium text-background"
+                />
+                .
               </p>
             </FadeUp>
             <RevealLines
