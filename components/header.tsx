@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
 import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
 import { CALENDLY_URL, NAV_ITEMS } from "@/lib/content"
@@ -26,14 +25,20 @@ export function Header() {
       }`}
     >
       <div className="shell flex h-[72px] items-center justify-between gap-8">
-        <Link href="/" className="flex items-center">
-          <Image
-            src="/images/fluxifi-logo-light.png"
-            alt="Fluxifi"
-            width={651}
-            height={168}
-            priority
-            className="h-6 w-auto md:h-7"
+        <Link href="/" aria-label="Fluxifi home" className="flex items-center">
+          <span
+            aria-hidden="true"
+            className="block h-[1em] w-[3.9em] bg-foreground text-[18px] md:text-[20px]"
+            style={{
+              maskImage: "url(/images/fluxifi-logo.png)",
+              WebkitMaskImage: "url(/images/fluxifi-logo.png)",
+              maskSize: "4.92em 2.77em",
+              WebkitMaskSize: "4.92em 2.77em",
+              maskPosition: "-0.48em -0.895em",
+              WebkitMaskPosition: "-0.48em -0.895em",
+              maskRepeat: "no-repeat",
+              WebkitMaskRepeat: "no-repeat",
+            }}
           />
         </Link>
 

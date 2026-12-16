@@ -24,13 +24,14 @@ const KEY = [
 
 export function Hero() {
   return (
-    <section aria-label="Introduction" className="relative overflow-x-clip">
-      <div className="relative pt-[72px] lg:flex lg:h-[clamp(640px,calc(100svh_-_140px),980px)] lg:items-center">
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[55%] overflow-hidden lg:block">
-          <HeroImage priority cover sizes="55vw" />
+    <section aria-label="Introduction" className="relative overflow-x-clip lg:flex lg:h-[max(760px,100svh)] lg:flex-col">
+      <div className="relative pt-[72px] lg:flex lg:min-h-0 lg:flex-1 lg:items-center">
+        <div className="pointer-events-none absolute inset-y-0 right-0 left-1/2 z-0 hidden overflow-hidden lg:block">
+          <HeroImage priority cover sizes="50vw" />
         </div>
 
-        <div className="shell relative z-10 flex w-full flex-col py-12 lg:py-0">
+        <div className="shell relative z-10 py-12 lg:py-0">
+          <div className="flex flex-col lg:max-w-[min(46vw,calc(50vw_-_max(4vw,calc((100vw_-_1920px)/2))_-_32px))]">
           <FadeUp>
             <p className="t-label">For in-house AV and IT teams at multi-site enterprises</p>
           </FadeUp>
@@ -49,7 +50,7 @@ export function Hero() {
             ]}
           />
 
-          <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 lg:w-[46cqw]">
+          <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-[clamp(16px,1.7vw,24px)]">
             {KEY.map((item, i) => (
               <li key={item.label}>
                 <FadeUp delay={i * LINE_STAGGER} className="flex flex-col gap-3 border-t border-border pt-4">
@@ -68,6 +69,7 @@ export function Hero() {
               See what we do
             </TextLink>
           </FadeUp>
+          </div>
         </div>
       </div>
 
@@ -75,7 +77,7 @@ export function Hero() {
         <HeroImage sizes="100vw" />
       </div>
 
-      <div className="relative z-10 bg-background">
+      <div className="relative z-10 bg-background lg:shrink-0">
         <div className="shell lg:h-[140px]">
           <Hairline />
           <dl className="grid grid-cols-2 gap-x-4 gap-y-8 pt-8 pb-10 lg:grid-cols-4 lg:pb-0">

@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "framer-motion"
 import { EASE } from "@/components/fx/motion"
 
 const EDGE_MASK =
-  "linear-gradient(to right, transparent 0%, #000 25%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%)"
+  "linear-gradient(to right, transparent 0%, #000 40%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%)"
 
 const MASK_STYLE: CSSProperties = {
   maskImage: EDGE_MASK,
@@ -41,7 +41,7 @@ const FOV = ["M1057.5,488.8 L173.7,747.5", "M1057.5,488.8 L1219.7,656.7"]
 const LABELS = [
   { line: "M900,330 L860,270 L820,270", cx: 900, cy: 330, x: 812, y: 276, text: "Display" },
   { line: "M1058,495 L1010,560 L970,560", cx: 1058, cy: 495, x: 962, y: 566, text: "Video bar" },
-  { line: "M728,647 L800,770 L840,770", cx: 728, cy: 647, x: 848, y: 776, text: "Touch panel", anchor: "start" },
+  { line: "M666,592 L728,647", cx: 728, cy: 647, x: 658, y: 598, text: "Touch panel" },
 ]
 
 function draw(start: number, duration: number): CSSProperties {
@@ -71,7 +71,6 @@ export function HeroImage({
     >
       <div
         className={cover ? "relative h-full w-full" : "relative aspect-[1600/1279] w-full"}
-        style={cover ? MASK_STYLE : undefined}
       >
         <Image
           src="/images/hero-room-photo.jpg"
@@ -79,6 +78,7 @@ export function HeroImage({
           fill
           priority={priority}
           sizes={sizes}
+          style={cover ? MASK_STYLE : undefined}
           className={`hero-photo absolute inset-0 h-full w-full ${
             cover ? "object-cover object-[right_center]" : "object-fill"
           }`}
@@ -92,6 +92,7 @@ export function HeroImage({
           strokeLinecap="round"
           strokeLinejoin="round"
           className="hero-lines absolute inset-0 h-full w-full"
+          style={cover ? MASK_STYLE : undefined}
         >
           <defs>
             <filter id={glowId} x="-20%" y="-20%" width="140%" height="140%">
@@ -147,7 +148,15 @@ export function HeroImage({
               ))}
             </g>
           </g>
+        </svg>
 
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1600 1279"
+          preserveAspectRatio={cover ? "xMaxYMid slice" : "xMidYMid meet"}
+          fill="none"
+          className="hero-lines absolute inset-0 h-full w-full"
+        >
           <g id="labels" className="hero-labels font-sans" fontSize="19" fill="#E6E6E2" stroke="#E6E6E2" strokeWidth="1">
             {LABELS.map((l) => (
               <g key={l.text}>
