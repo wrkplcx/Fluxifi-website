@@ -24,7 +24,6 @@ export function HowWeWork() {
                   words={["systems", "rooms", "projects", "programs", "standards", "strategy"]}
                   className="font-medium text-background"
                 />
-                .
               </p>
             </FadeUp>
             <RevealLines
