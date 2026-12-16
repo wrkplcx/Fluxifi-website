@@ -33,7 +33,7 @@ export function Header() {
             width={280}
             height={158}
             priority
-            className="h-10 w-auto brightness-0 invert"
+            className="h-10 w-auto"
           />
         </Link>
 

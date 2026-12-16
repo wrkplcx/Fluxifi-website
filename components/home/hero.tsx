@@ -27,7 +27,7 @@ export function Hero() {
     <section aria-label="Introduction" className="relative overflow-x-clip">
       <div aria-hidden="true" className="h-[72px]" />
 
-      <div className="shell relative lg:flex lg:h-[clamp(520px,calc(100svh_-_222px),730px)] lg:items-center">
+      <div className="shell relative lg:flex lg:h-[max(520px,calc(100svh_-_222px))] lg:items-center">
         <div className="pointer-events-none absolute inset-y-0 left-[56%] z-0 hidden w-[60%] items-center overflow-hidden lg:flex">
           <HeroImage priority masked sizes="60vw" />
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[15%] bg-gradient-to-b from-transparent to-background" />
