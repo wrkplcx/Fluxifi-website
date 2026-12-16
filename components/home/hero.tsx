@@ -3,10 +3,24 @@ import { CountUp, FadeIn, FadeUp, Hairline, RevealLines } from "@/components/fx/
 import { PrimaryButton, TextLink } from "@/components/fx/ui"
 import { HeroImage } from "@/components/home/hero-image"
 
-const STATS = [
-  { value: "42", label: "Projects under management" },
+const COUNT_DURATION = 0.8
+
+type Stat = {
+  value: string | null
+  suffixAfterCount?: string
+  unit?: string
+  srValue?: string
+  label: string
+}
+
+const STATS: Stat[] = [
+  { value: "$13M", suffixAfterCount: "+", label: "In projects under management, across 42 projects" },
   { value: "2M", unit: "sq ft", label: "Designed and delivered across 100+ projects" },
-  { value: "120", unit: "hours", label: "Handed back to each client team, every month" },
+  {
+    value: "120",
+    unit: "hours",
+    label: "Handed back to each client team, every week. That\u2019s three full-time people.",
+  },
   {
     value: null,
     srValue: "5 roles to 1",
@@ -30,7 +44,7 @@ export function Hero() {
           <HeroImage priority cover sizes="50vw" />
         </div>
 
-        <div className="shell relative z-10 py-12 lg:py-0">
+        <div className="shell relative z-10 pt-8 pb-12 lg:py-0">
           <div className="flex flex-col lg:max-w-[min(46vw,calc(50vw_-_max(4vw,calc((100vw_-_1920px)/2))_-_32px))]">
           <FadeUp>
             <p className="t-label">For in-house AV and IT teams at multi-site enterprises</p>
@@ -50,7 +64,11 @@ export function Hero() {
             ]}
           />
 
-          <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-[clamp(16px,1.7vw,24px)]">
+          <div className="order-3 mx-[calc(50%-50vw)] mt-8 lg:hidden">
+            <HeroImage priority sizes="100vw" />
+          </div>
+
+          <ul className="order-4 mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:order-none lg:mt-8 lg:gap-[clamp(16px,1.7vw,24px)]">
             {KEY.map((item, i) => (
               <li key={item.label}>
                 <FadeUp delay={i * LINE_STAGGER} className="flex flex-col gap-3 border-t border-border pt-4">
@@ -63,7 +81,7 @@ export function Hero() {
             ))}
           </ul>
 
-          <FadeUp delay={0.4} className="mt-8 flex flex-wrap items-center gap-8">
+          <FadeUp delay={0.4} className="order-2 mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 lg:order-none lg:gap-8">
             <PrimaryButton href={CALENDLY_URL}>Book a 20-minute call</PrimaryButton>
             <TextLink href="#what-we-do" className="text-[15px] font-medium text-foreground">
               See what we do
@@ -73,14 +91,10 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="pb-12 lg:hidden">
-        <HeroImage sizes="100vw" />
-      </div>
-
       <div className="relative z-10 bg-background lg:shrink-0">
         <div className="shell lg:h-[140px]">
           <Hairline />
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-8 pt-8 pb-10 lg:grid-cols-4 lg:pb-0">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-8 pt-8 pb-10 lg:grid-cols-[1fr_1fr_1.3fr_1fr] lg:pb-0">
             {STATS.map((stat, i) => (
               <div
                 key={stat.label}
@@ -92,7 +106,12 @@ export function Hero() {
                 <dd className="flex items-baseline gap-2 font-mono text-[clamp(24px,7vw,30px)] leading-none tracking-tight whitespace-nowrap text-foreground lg:text-[clamp(28px,2.2cqw,48px)]">
                   {stat.value ? (
                     <>
-                      <CountUp value={stat.value} duration={0.8} />
+                      <span className="inline-flex items-baseline">
+                        <CountUp value={stat.value} duration={COUNT_DURATION} />
+                        {stat.suffixAfterCount && (
+                          <FadeIn delay={COUNT_DURATION}>{stat.suffixAfterCount}</FadeIn>
+                        )}
+                      </span>
                       {stat.unit && <span className="t-label">{stat.unit}</span>}
                     </>
                   ) : (
