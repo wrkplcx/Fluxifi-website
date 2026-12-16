@@ -10,6 +10,14 @@ const STATS = [
   { value: "5 roles. 1 fee.", label: "Project manager, designer, drafter, developer, support team", count: false },
 ]
 
+const LINE_STAGGER = 0.12
+
+const KEY = [
+  { label: "01 / The work", body: "Standards, drawings, and project management." },
+  { label: "02 / The system", body: "Every project, vendor, budget, and device in one place." },
+  { label: "03 / The support", body: "Any problem comes to us first. We chase the vendors." },
+]
+
 export function Hero() {
   return (
     <section aria-label="Introduction" className="relative overflow-x-clip">
@@ -29,21 +37,31 @@ export function Hero() {
             as="h1"
             className="t-hero mt-6 text-[clamp(34px,3.25cqw,96px)] leading-[1.08]"
             lineClassName="lg:w-max lg:whitespace-nowrap"
+            stagger={LINE_STAGGER}
             lines={[
               "We run your AV and IT projects.",
               <span key="l2" className="text-primary">
-                Build one system for all of it.
+                Build one system of record.
               </span>,
               "And support what we build.",
             ]}
           />
 
-          <FadeUp delay={0.3} className="mt-8">
-            <p className="text-[clamp(17px,1.15cqw,22px)] leading-[1.55] text-muted-foreground lg:max-w-[34cqw]">
-              Standards, drawings, and project management, with every project, vendor, budget, and device in one
-              place. One flat monthly fee.
-            </p>
-            <p className="t-label mt-6 text-muted-foreground">AV. NETWORK. CABLING. SECURITY.</p>
+          <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 lg:w-[46cqw]">
+            {KEY.map((item, i) => (
+              <li key={item.label}>
+                <FadeUp delay={i * LINE_STAGGER} className="flex flex-col gap-3 border-t border-border pt-4">
+                  <p className="t-label text-muted-foreground">{item.label}</p>
+                  <p className="text-[clamp(17px,1.15cqw,22px)] leading-[1.55] text-pretty text-muted-foreground">
+                    {item.body}
+                  </p>
+                </FadeUp>
+              </li>
+            ))}
+          </ul>
+
+          <FadeUp delay={0.36} className="mt-6">
+            <p className="t-label text-muted-foreground">ONE FLAT MONTHLY FEE. AV. NETWORK. CABLING. SECURITY.</p>
           </FadeUp>
 
           <FadeUp delay={0.4} className="mt-10 flex flex-wrap items-center gap-8">

@@ -12,11 +12,13 @@ export function RevealLines({
   as: Tag = "h2",
   className = "",
   lineClassName = "",
+  stagger = 0.08,
 }: {
   lines: ReactNode[]
   as?: HeadingTag
   className?: string
   lineClassName?: string
+  stagger?: number
 }) {
   const ref = useRef<HTMLHeadingElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.2 })
@@ -31,7 +33,7 @@ export function RevealLines({
             className="block"
             initial={{ y: "110%" }}
             animate={shown ? { y: "0%" } : { y: "110%" }}
-            transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EASE, delay: i * 0.08 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EASE, delay: i * stagger }}
           >
             {line}
           </motion.span>
