@@ -1,26 +1,23 @@
-import { CountUp, FadeUp, Hairline, RevealLines } from "@/components/fx/motion"
+import { FadeUp, Hairline, RevealLines } from "@/components/fx/motion"
 import { SectionLabel } from "@/components/fx/ui"
 import { HubFigure } from "@/components/home/proof/hub-figure"
 import { CoverageFigure } from "@/components/home/proof/coverage-figure"
 
-const STATS = [
-  { value: "120", label: "Hours a week back to client teams" },
-  { value: "98%", label: "Projects delivered on time" },
-  { value: "$7M+", label: "Client spend avoided" },
-  { value: "30%", label: "Lower equipment cost" },
-]
+const EXPERIENCE = ["Workplace", "Luxury retail", "Venues", "Experiential", "Healthcare", "Defense"]
 
 const CASES = [
   {
     label: "Case 01",
-    title: "Global entertainment company.",
+    client: "Global entertainment company",
+    scale: "385 rooms. One project hub.",
     body: "We untangled how they worked and went live in about six months. Since launch:",
     result: "385 rooms closed. Every check on record.",
     Figure: HubFigure,
   },
   {
     label: "Case 02",
-    title: "Global recruiting firm. 11,000 employees. 80 offices.",
+    client: "Global recruiting firm",
+    scale: "11,000 employees. 80 offices.",
     body: "They used to hire a consultant for three to five projects a year. The rest got no documentation. Now we cover all 15 to 20, under one flat fee.",
     result: "Every project documented. Not 1 in 4.",
     Figure: CoverageFigure,
@@ -37,53 +34,68 @@ export function Proof() {
             <RevealLines className="t-section" lines={["Selected work."]} />
           </div>
           <FadeUp>
-            <p className="t-body text-muted-foreground">
-              For enterprise teams in entertainment, technology, and professional services.
-            </p>
+            <p className="t-body text-muted-foreground">Real results from inside global enterprises.</p>
           </FadeUp>
         </div>
 
-        <div>
-          <Hairline />
-          <dl className="grid grid-cols-2 gap-y-12 py-12 lg:grid-cols-4 lg:py-16">
-            {STATS.map((stat, i) => (
-              <div
-                key={stat.label}
-                className={`flex flex-col gap-4 pr-4 ${i % 2 === 1 ? "border-l border-border pl-4 lg:pl-8" : ""} ${i === 2 ? "lg:border-l lg:pl-8" : ""}`}
-              >
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-mono text-[52px] leading-none tracking-[-0.04em] text-foreground md:text-[72px] xl:text-[96px]">
-                  <CountUp value={stat.value} />
-                </dd>
-                <dd aria-hidden="true" className="t-label max-w-[24ch]">
-                  {stat.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <Hairline />
-        </div>
+        <FadeUp className="flex flex-col gap-4">
+          <p className="t-label text-muted-foreground">Experience</p>
+          <div>
+            <Hairline />
+            <ul className="flex flex-col items-center gap-y-3 py-5 lg:flex-row lg:gap-x-4">
+              {[EXPERIENCE.slice(0, 3), EXPERIENCE.slice(3)].map((group, g) => (
+                <li key={g} className="flex gap-4">
+                  {g > 0 ? (
+                    <span aria-hidden="true" className="t-label hidden text-muted-foreground lg:inline">
+                      /
+                    </span>
+                  ) : null}
+                  <ul className="flex flex-wrap justify-center gap-x-4 gap-y-3">
+                    {group.map((item, i) => (
+                      <li key={item} className="t-label flex gap-4 whitespace-nowrap text-foreground">
+                        {i > 0 ? (
+                          <span aria-hidden="true" className="text-muted-foreground">
+                            /
+                          </span>
+                        ) : null}
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+            <Hairline />
+          </div>
+        </FadeUp>
 
-        <div className="flex flex-col">
+        <div className="mt-12 grid grid-cols-1 gap-y-20 lg:mt-24 lg:grid-cols-2 lg:gap-x-16">
           {CASES.map((c, i) => (
-            <article key={c.label} className="flex flex-col">
-              {i > 0 ? <Hairline /> : null}
-              <div className="grid-12 gap-y-8 py-12 lg:py-20">
-                <FadeUp className="col-span-12 lg:col-span-7">
-                  <c.Figure />
-                </FadeUp>
-                <FadeUp delay={0.1} className="col-span-12 flex flex-col gap-5 lg:col-span-5 lg:pl-8">
-                  <p className="t-label">{c.label}</p>
-                  <p className="font-mono text-[36px] leading-[1.1] tracking-[-0.03em] text-foreground text-balance md:text-[56px]">
-                    {c.result}
+            <FadeUp
+              key={c.label}
+              delay={i * 0.1}
+              className="grid gap-y-8 lg:row-span-3 lg:grid-rows-subgrid"
+            >
+              <article aria-label={`${c.label}: ${c.client}`} className="contents">
+                <div className="flex flex-col gap-4">
+                  <p className="t-label">{c.client}</p>
+                  <p className="text-[clamp(26px,2.4vw,36px)] leading-[1.15] font-medium tracking-[-0.02em] text-muted-foreground text-balance">
+                    {c.scale}
                   </p>
-                  <h3 className="text-[clamp(26px,2.4vw,36px)] leading-[1.15] font-medium tracking-[-0.02em] text-balance">
-                    {c.title}
-                  </h3>
-                  <p className="t-body text-muted-foreground">{c.body}</p>
-                </FadeUp>
-              </div>
-            </article>
+                </div>
+                <Hairline />
+                <div className="flex flex-col gap-8">
+                  <div className="flex flex-col gap-5">
+                    <p className="t-label">{c.label}</p>
+                    <h3 className="font-mono text-[36px] leading-[1.1] tracking-[-0.03em] text-foreground text-balance md:text-[48px]">
+                      {c.result}
+                    </h3>
+                    <p className="t-body text-muted-foreground">{c.body}</p>
+                  </div>
+                  <c.Figure />
+                </div>
+              </article>
+            </FadeUp>
           ))}
         </div>
       </div>
