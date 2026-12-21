@@ -4,9 +4,9 @@ import { PrimaryButton, SectionLabel } from "@/components/fx/ui"
 import { StepsTrack } from "@/components/home/steps-track"
 
 const TERMS = [
-  "Not hourly. Not per project. Not per room.",
-  "The work, the system, and the support. All included.",
-  "Everything we build lives in your environment. You own it.",
+  "Start with one piece, or take all three.",
+  "Sized to your portfolio, not to a rate card.",
+  "You own everything we build.",
 ]
 
 const STEPS = [
@@ -33,7 +33,7 @@ export function Offer() {
           <div className="col-span-12 lg:col-span-10">
             <RevealLines
               className="t-section text-balance"
-              lines={["One flat fee.", "Everything your team needs."]}
+              lines={["Flat monthly pricing.", "No hourly billing."]}
             />
           </div>
         </div>

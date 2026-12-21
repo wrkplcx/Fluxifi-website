@@ -16,6 +16,11 @@ export function HowWeWork() {
                 className="t-section text-balance"
                 lines={["We work inside your team.", "Not across the table from it."]}
               />
+              <RevealLines
+                as="p"
+                className="t-section text-balance"
+                lines={["We are not consultants. We are builders."]}
+              />
             </div>
             <FadeUp>
               <p className="t-body text-pretty text-background/75">

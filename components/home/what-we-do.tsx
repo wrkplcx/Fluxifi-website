@@ -68,7 +68,7 @@ export function WhatWeDo() {
             className="t-section text-balance"
             lines={[
               <Fragment key="l1">
-                Three things. <span className="text-primary">One flat fee.</span>
+                Three things. <span className="text-primary">One team.</span>
               </Fragment>,
             ]}
           />
