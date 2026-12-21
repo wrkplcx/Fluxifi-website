@@ -34,6 +34,11 @@ const SERVICES: (Service & { visual: (pinned: boolean) => ReactNode })[] = [
   },
 ]
 
+const DETAIL_ROWS = [
+  { label: "Scope", items: ["AV", "Network", "Structured cabling", "Security"] },
+  { label: "Team", items: ["Project manager", "Designer", "Drafter", "Developer", "Support"] },
+]
+
 const CLOSING = [
   ["We do the work,", " so we know what to build."],
   ["We build it,", " so the work gets faster."],
@@ -57,6 +62,28 @@ export function WhatWeDo() {
             ]}
           />
         </div>
+        <dl className="flex flex-col">
+          {DETAIL_ROWS.map((row, i) => (
+            <div
+              key={row.label}
+              className={`flex flex-wrap items-baseline justify-center gap-x-6 gap-y-2 border-b border-border py-4 lg:flex-nowrap lg:justify-start ${i === 0 ? "border-t" : ""}`}
+            >
+              <dt className="t-label text-muted-foreground">{row.label}</dt>
+              <dd className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-2 lg:justify-start">
+                {row.items.map((item, j) => (
+                  <Fragment key={item}>
+                    {j > 0 && (
+                      <span aria-hidden="true" className="t-label text-muted-foreground">
+                        /
+                      </span>
+                    )}
+                    <span className="t-label whitespace-nowrap text-foreground">{item}</span>
+                  </Fragment>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       <PinnedServices

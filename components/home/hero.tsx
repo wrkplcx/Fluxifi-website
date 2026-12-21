@@ -24,7 +24,7 @@ const STATS: Stat[] = [
   {
     value: null,
     srValue: "5 roles to 1",
-    label: "Roles for one fee: project manager, designer, drafter, developer, support team",
+    label: "Roles from one team that knows how you work",
   },
 ]
 
