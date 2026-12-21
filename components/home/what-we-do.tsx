@@ -34,6 +34,22 @@ const SERVICES: (Service & { visual: (pinned: boolean) => ReactNode })[] = [
   },
 ]
 
+const DETAIL_ROWS = [
+  { label: "Scope", items: ["AV", "Network", "Structured cabling", "Security"] },
+  {
+    label: "Capabilities",
+    items: [
+      "Design",
+      "Drafting",
+      "Project management",
+      "Process engineering",
+      "Software development",
+      "AI integration",
+      "Support",
+    ],
+  },
+]
+
 const CLOSING = [
   ["We do the work,", " so we know what to build."],
   ["We build it,", " so the work gets faster."],
@@ -52,11 +68,35 @@ export function WhatWeDo() {
             className="t-section text-balance"
             lines={[
               <Fragment key="l1">
-                Three things. <span className="text-primary">One flat fee.</span>
+                Three things. <span className="text-primary">One team.</span>
               </Fragment>,
             ]}
           />
         </div>
+        <dl className="flex flex-col">
+          {DETAIL_ROWS.map((row, i) => (
+            <div
+              key={row.label}
+              className={`flex flex-wrap items-baseline justify-center gap-x-6 gap-y-2 border-b border-border py-4 lg:flex-nowrap lg:justify-start ${i === 0 ? "border-t" : ""}`}
+            >
+              <dt className="t-label text-muted-foreground">{row.label}</dt>
+              <dd className="flex min-w-0 flex-wrap items-baseline justify-center gap-x-3 gap-y-2">
+                {row.items.map((item, j) => (
+                  <Fragment key={item}>
+                    <span className="flex items-baseline gap-x-3 whitespace-nowrap">
+                      <span className="t-label whitespace-nowrap text-foreground">{item}</span>
+                      {j < row.items.length - 1 && (
+                        <span aria-hidden="true" className="t-label text-muted-foreground">
+                          /
+                        </span>
+                      )}
+                    </span>
+                  </Fragment>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       <PinnedServices

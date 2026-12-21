@@ -16,6 +16,11 @@ export function HowWeWork() {
                 className="t-section text-balance"
                 lines={["We work inside your team.", "Not across the table from it."]}
               />
+              <RevealLines
+                as="p"
+                className="t-section text-balance"
+                lines={["We are not consultants. We are builders."]}
+              />
             </div>
             <FadeUp>
               <p className="t-body text-pretty text-background/75">
@@ -33,10 +38,11 @@ export function HowWeWork() {
             />
             <FadeUp>
               <div className="h-px w-full bg-paper-line" aria-hidden="true" />
-              <p className="t-label max-w-[60ch] pt-6 text-background/70">
-                Nearly two decades inside integrators, manufacturers, and consultancies. $5M professional liability
-                coverage.
-              </p>
+  <div className="t-label flex flex-col pt-6 text-background/70">
+  <p>Nearly two decades inside integrators, manufacturers, and consultancies.</p>
+  <p>$5M professional liability. Full cyber coverage. Certificates on request.</p>
+  <p>Insured and equipped for the hard problems.</p>
+  </div>
             </FadeUp>
           </div>
 

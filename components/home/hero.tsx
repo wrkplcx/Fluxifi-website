@@ -23,8 +23,8 @@ const STATS: Stat[] = [
   },
   {
     value: null,
-    srValue: "5 roles to 1",
-    label: "Roles for one fee: project manager, designer, drafter, developer, support team",
+    srValue: "7 capabilities to 1",
+    label: "Capabilities from one team that knows how you work",
   },
 ]
 
@@ -118,7 +118,7 @@ export function Hero() {
                     <FadeIn>
                       <span className="sr-only">{stat.srValue}</span>
                       <span aria-hidden="true">
-                        5 <span className="text-primary">{"\u2192"}</span> 1
+                        7 <span className="text-primary">{"\u2192"}</span> 1
                       </span>
                     </FadeIn>
                   )}
