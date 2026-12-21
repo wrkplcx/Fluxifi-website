@@ -36,7 +36,18 @@ const SERVICES: (Service & { visual: (pinned: boolean) => ReactNode })[] = [
 
 const DETAIL_ROWS = [
   { label: "Scope", items: ["AV", "Network", "Structured cabling", "Security"] },
-  { label: "Team", items: ["Project manager", "Designer", "Drafter", "Developer", "Support"] },
+  {
+    label: "Capabilities",
+    items: [
+      "Design",
+      "Drafting",
+      "Project management",
+      "Process engineering",
+      "Software development",
+      "AI integration",
+      "Support",
+    ],
+  },
 ]
 
 const CLOSING = [
@@ -69,15 +80,17 @@ export function WhatWeDo() {
               className={`flex flex-wrap items-baseline justify-center gap-x-6 gap-y-2 border-b border-border py-4 lg:flex-nowrap lg:justify-start ${i === 0 ? "border-t" : ""}`}
             >
               <dt className="t-label text-muted-foreground">{row.label}</dt>
-              <dd className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-2 lg:justify-start">
+              <dd className="flex min-w-0 flex-wrap items-baseline justify-center gap-x-3 gap-y-2">
                 {row.items.map((item, j) => (
                   <Fragment key={item}>
-                    {j > 0 && (
-                      <span aria-hidden="true" className="t-label text-muted-foreground">
-                        /
-                      </span>
-                    )}
-                    <span className="t-label whitespace-nowrap text-foreground">{item}</span>
+                    <span className="flex items-baseline gap-x-3 whitespace-nowrap">
+                      <span className="t-label whitespace-nowrap text-foreground">{item}</span>
+                      {j < row.items.length - 1 && (
+                        <span aria-hidden="true" className="t-label text-muted-foreground">
+                          /
+                        </span>
+                      )}
+                    </span>
                   </Fragment>
                 ))}
               </dd>
