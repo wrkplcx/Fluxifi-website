@@ -4,7 +4,7 @@ import { PrimaryButton, SectionLabel } from "@/components/fx/ui"
 import { StepsTrack } from "@/components/home/steps-track"
 
 const TERMS = [
-  "Start with one piece, or take all three.",
+  "Start with the projects, the system, or the support. Add the rest when you're ready.",
   "Sized to your portfolio, not to a rate card.",
   "You own everything we build.",
 ]
