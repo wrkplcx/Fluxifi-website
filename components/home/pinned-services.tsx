@@ -43,7 +43,7 @@ export function PinnedServices({ items, images }: { items: Service[]; images: Re
                       {item.title}
                     </h3>
                     <p
-                      className={`t-body transition-colors duration-700 ${on ? "text-foreground" : "text-dim"}`}
+                      className={`t-body whitespace-pre-line transition-colors duration-700 ${on ? "text-foreground" : "text-dim"}`}
                     >
                       {item.body}
                     </p>

@@ -22,13 +22,13 @@ const SERVICES: (Service & { visual: (pinned: boolean) => ReactNode })[] = [
   },
   {
     number: "02",
-    title: "We build the system behind it.",
-    body: "Projects, vendors, and budgets in one place, not in spreadsheets and email. Built on platforms you already own.",
+    title: "We build the system of record.",
+    body: "Every project, vendor, budget, and device in one place, on platforms you already own.\nThen we build on it: automations, workflows, and AI that take the manual work off your team and move every project faster.",
     visual: () => <ProgramPanel />,
   },
   {
     number: "03",
-    title: "We support it after go-live.",
+    title: "We own the outcome.",
     body: "The rooms and the system. Any problem comes to us first, and we chase the vendors so your team doesn't have to.",
     visual: () => <IssuePanel />,
   },
@@ -112,7 +112,7 @@ export function WhatWeDo() {
             <FadeUp className="flex flex-col gap-3">
               <span className="font-mono text-sm text-primary">{s.number}</span>
               <h3 className="text-[28px] leading-tight font-medium tracking-[-0.02em]">{s.title}</h3>
-              <p className="t-body text-muted-foreground">{s.body}</p>
+              <p className="t-body whitespace-pre-line text-muted-foreground">{s.body}</p>
             </FadeUp>
             <FadeUp>{s.visual(false)}</FadeUp>
           </li>

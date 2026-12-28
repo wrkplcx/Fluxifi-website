@@ -21,7 +21,7 @@ const STEPS = [
     title: "Build the system.",
     body: "We build and deploy it on tools you already own. Our last one went live in about six months.",
   },
-  { number: "04", title: "Support it.", body: "After go-live, room problems come to us first." },
+  { number: "04", title: "Run it.", body: "We keep running your projects on it and adding to it every month." },
 ]
 
 export function Offer() {
