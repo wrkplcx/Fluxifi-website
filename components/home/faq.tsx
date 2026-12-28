@@ -3,6 +3,10 @@ import { SectionLabel } from "@/components/fx/ui"
 import { FaqAccordion } from "@/components/home/faq-accordion"
 
 const QUESTIONS = [
+  {
+    q: "What does it cost?",
+    a: "Engagements start at $9k a month for a single workstream, such as design or process and automation. Most clients run more than one, and a full program is sized to your portfolio. It's always a flat monthly fee. Never hourly.",
+  },
   { q: "Are you consultants?", a: "No. Consultants advise. We do the work, build the system, and support it." },
   { q: "Are you an integrator?", a: "No. We don't install and we don't sell equipment." },
   { q: "Do you replace our team?", a: "No. We make it faster." },
