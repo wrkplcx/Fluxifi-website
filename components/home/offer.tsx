@@ -4,7 +4,7 @@ import { PrimaryButton, SectionLabel } from "@/components/fx/ui"
 import { StepsTrack } from "@/components/home/steps-track"
 
 const TERMS = [
-  "Start with one piece, or take all three.",
+  "We jump in wherever you need us: design, projects, process and automation, support, or all of it.",
   "Sized to your portfolio, not to a rate card.",
   "You own everything we build.",
 ]
@@ -21,7 +21,7 @@ const STEPS = [
     title: "Build the system.",
     body: "We build and deploy it on tools you already own. Our last one went live in about six months.",
   },
-  { number: "04", title: "Support it.", body: "After go-live, room problems come to us first." },
+  { number: "04", title: "Run it.", body: "We keep running your projects on it and adding to it every month." },
 ]
 
 export function Offer() {

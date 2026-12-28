@@ -18,12 +18,18 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Fluxifi | Enterprise AV and IT Projects: Run, Systemized, Supported',
-  description:
-    'Fluxifi does the work, builds the system behind it, and supports it after go-live. Standards, drawings, and project management for enterprise AV and IT.',
+  title: 'Fluxifi | Forward deployed engineers for AV and IT',
+  description: 'We run your AV and IT projects, build one system of record, and own the outcome.',
   openGraph: {
     siteName: 'Fluxifi',
     type: 'website',
+    title: 'Fluxifi | Forward deployed engineers for AV and IT',
+    description: 'We run your AV and IT projects, build one system of record, and own the outcome.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Fluxifi | Forward deployed engineers for AV and IT',
+    description: 'We run your AV and IT projects, build one system of record, and own the outcome.',
   },
 }
 

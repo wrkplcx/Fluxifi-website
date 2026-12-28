@@ -14,8 +14,8 @@ type Stat = {
 }
 
 const STATS: Stat[] = [
-  { value: "$13M", suffixAfterCount: "+", label: "In projects under management, across 42 projects" },
-  { value: "2M", unit: "sq ft", label: "Designed and delivered across 100+ projects" },
+  { value: "$13M", suffixAfterCount: "+", label: "In projects under management today, across 42 projects" },
+  { value: "2M", unit: "sq ft", label: "Designed and delivered to date, across 100+ projects" },
   {
     value: "120",
     unit: "hours",
@@ -32,8 +32,8 @@ const LINE_STAGGER = 0.12
 
 const KEY = [
   { label: "The work", body: "Standards, drawings, and project management." },
-  { label: "The system", body: "Every project, vendor, budget, and device in one place." },
-  { label: "The support", body: "Any problem comes to us first. We chase the vendors." },
+  { label: "The system", body: "One source of truth. Then the automations, workflows, and AI that run on it." },
+  { label: "The outcome", body: "Any problem comes to us first. We chase the vendors." },
 ]
 
 export function Hero() {
@@ -47,7 +47,7 @@ export function Hero() {
         <div className="shell relative z-10 pt-8 pb-12 lg:py-0">
           <div className="flex flex-col lg:max-w-[min(46vw,calc(50vw_-_max(4vw,calc((100vw_-_1920px)/2))_-_32px))]">
           <FadeUp>
-            <p className="t-label">For in-house AV and IT teams at multi-site enterprises</p>
+            <p className="t-label">Forward deployed engineers for AV and IT</p>
           </FadeUp>
 
           <RevealLines
@@ -60,7 +60,7 @@ export function Hero() {
               <span key="l2" className="text-primary">
                 Build one system of record.
               </span>,
-              "And support what we build.",
+              "And own the outcome.",
             ]}
           />
 
